@@ -1,5 +1,5 @@
 /**
- * CV Yejarafe · Conexión entre la app y esta hoja de Google. (versión 5)
+ * CV Yejarafe · Conexión entre la app y esta hoja de Google. (versión 6)
  *
  * Cómo instalarlo (una sola vez, 3 minutos):
  *  1. En la hoja: menú Extensiones › Apps Script.
@@ -41,6 +41,7 @@ function doGet(e) {
     return json({ ok: true, team: db.team, session: ses, players: players });
   }
   if (p.a === 'agenda') return json(agenda(p.tm));
+  if (p.a === 'yt') return json(ytFeed(p.ch));
   if (p.a === 'ics') return ContentService.createTextOutput(ics(p.tm)).setMimeType(ContentService.MimeType.ICAL);
   const k = key();
   if (k && p.k !== k) {
@@ -155,6 +156,26 @@ function ics(tm) {
   });
   L.push('END:VCALENDAR');
   return L.join('\r\n');
+}
+
+// Últimos vídeos de un canal de YouTube (lista pública). Se guarda 30 minutos para no repetir.
+function ytFeed(ch) {
+  ch = String(ch || '').replace(/[^\w-]/g, '');
+  if (!/^UC[\w-]{22}$/.test(ch)) return { ok: false, error: 'canal no válido' };
+  const cache = CacheService.getScriptCache();
+  const hit = cache.get('yt_' + ch);
+  if (hit) return JSON.parse(hit);
+  const res = UrlFetchApp.fetch('https://www.youtube.com/feeds/videos.xml?channel_id=' + ch, { muteHttpExceptions: true });
+  if (res.getResponseCode() !== 200) return { ok: false, error: 'no se pudo leer el canal' };
+  const root = XmlService.parse(res.getContentText()).getRootElement();
+  const atom = XmlService.getNamespace('http://www.w3.org/2005/Atom');
+  const yt = XmlService.getNamespace('yt', 'http://www.youtube.com/xml/schemas/2015');
+  const videos = root.getChildren('entry', atom).map(e => ({
+    id: e.getChildText('videoId', yt), title: e.getChildText('title', atom), date: e.getChildText('published', atom)
+  }));
+  const out = { ok: true, videos: videos };
+  cache.put('yt_' + ch, JSON.stringify(out), 1800);
+  return out;
 }
 
 function json(o) {
