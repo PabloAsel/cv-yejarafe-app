@@ -638,7 +638,7 @@ function vGuide(){return `<div class="card"><h2 style="margin-top:0">📖 Guía 
 function guideFilter(q){q=norm(q||"");let n=0;document.querySelectorAll("details.guide").forEach(d=>{const hit=!q||norm(d.textContent).includes(q);d.hidden=!hit;if(hit)n++;if(q)d.open=hit});const g=$("#gnone");if(g)g.hidden=n>0}
 function vMore(){
   const t=(k,i,n,d)=>`<button class="tile" onclick="go('${k}')"><span>${i}</span><b>${n}</b><small>${d}</small></button>`;
-  ensureLeagues();if(simple)return `<div class="tiles">${t("stats","📊","Estadísticas","Temporada, jugadores y partidos")}${t("leagues","🏆","Ligas","Clasificación y rivales")}${t("alumni","⭐","Exjugadores",(raw().alumni||[]).length+" en la lista")}${t("guide","📖","Guía rápida","Cómo se usa cada cosa")}<a class="tile" style="text-decoration:none" href="https://www.youtube.com/@clubvoleibolyejarafe" target="_blank" rel="noopener"><span>▶️</span><b>Canal de YouTube</b><small>Partidos del club grabados</small></a>${t("settings","⚙️","Datos y Google",sync.url?"Conectado a Google":"Sin conectar")}</div>`+simpleCard();return `<div class="tiles">${t("stats","📊","Estadísticas","Temporada, jugadores y partidos")}${t("leagues","🏆","Ligas",db.leagues.length+" competiciones")}${t("alumni","⭐","Exjugadores",(raw().alumni||[]).length+" en la lista")}${t("ia","🤖","Análisis con IA",(raw().aiv||[]).length?(raw().aiv||[]).length+" análisis":"Vídeo → pista 2D")}${t("videos","🎬","Vídeos",db.videos.length+" guardados")}${t("notes","📝","Notas",db.notes.length+" notas")}${t("money","💶","Cuotas y gastos","Saldo "+eur(balance()))}${t("settings","⚙️","Datos y Google",sync.url?"Conectado a Google":"Sin conectar")}${t("guide","📖","Guía rápida","Cómo se usa cada cosa")}<a class="tile" style="text-decoration:none" href="https://www.youtube.com/@clubvoleibolyejarafe" target="_blank" rel="noopener"><span>▶️</span><b>Canal de YouTube</b><small>Partidos del club grabados</small></a></div>`+simpleCard();
+  ensureLeagues();if(simple)return `<div class="tiles">${t("stats","📊","Estadísticas","Temporada, jugadores y partidos")}${t("leagues","🏆","Ligas","Clasificación y rivales")}${t("alumni","⭐","Exjugadores",(raw().alumni||[]).length+" en la lista")}${aivOn()?t("ia","🤖","Análisis con IA","Solo en este móvil"):""}${t("guide","📖","Guía rápida","Cómo se usa cada cosa")}<a class="tile" style="text-decoration:none" href="https://www.youtube.com/@clubvoleibolyejarafe" target="_blank" rel="noopener"><span>▶️</span><b>Canal de YouTube</b><small>Partidos del club grabados</small></a>${t("settings","⚙️","Datos y Google",sync.url?"Conectado a Google":"Sin conectar")}</div>`+simpleCard();return `<div class="tiles">${t("stats","📊","Estadísticas","Temporada, jugadores y partidos")}${t("leagues","🏆","Ligas",db.leagues.length+" competiciones")}${t("alumni","⭐","Exjugadores",(raw().alumni||[]).length+" en la lista")}${aivOn()?t("ia","🤖","Análisis con IA","Solo en este móvil"):""}${t("videos","🎬","Vídeos",db.videos.length+" guardados")}${t("notes","📝","Notas",db.notes.length+" notas")}${t("money","💶","Cuotas y gastos","Saldo "+eur(balance()))}${t("settings","⚙️","Datos y Google",sync.url?"Conectado a Google":"Sin conectar")}${t("guide","📖","Guía rápida","Cómo se usa cada cosa")}<a class="tile" style="text-decoration:none" href="https://www.youtube.com/@clubvoleibolyejarafe" target="_blank" rel="noopener"><span>▶️</span><b>Canal de YouTube</b><small>Partidos del club grabados</small></a></div>`+simpleCard();
 }
 
 /* ---------- PLANTILLA ---------- */
@@ -979,10 +979,15 @@ function aivNorm(d){if(!d||typeof d!=="object"||!Array.isArray(d.rallies))throw 
   if(!rallies.length)throw new Error("El análisis no tiene ningún toque. ¿La IA llegó a ver el vídeo?");
   const names={};(Array.isArray(d.jugadores)?d.jugadores:[]).forEach(j=>{const k=aivSide(j.equipo)+"|"+aivNum(j.dorsal);names[k]={n:String(j.nombre||""),pos:String(j.posicion||"")}});
   return {local:String(P.local||"Local"),visit:String(P.visitante||"Visitante"),comp:String(P.competicion||""),vid:ytId(P.video_url||"")||"",rallies,names,dudas:(Array.isArray(d.dudas)?d.dudas:[]).map(String).slice(0,40)}}
-function aivList(){const R=raw();R.aiv=R.aiv||[];return R.aiv}
+// Privado: solo en el dispositivo de quien lo activa con ?ia=on (no se sincroniza con la hoja).
+const AIVK="voleibol-aiv";let aivMem=null;
+function aivOn(){try{return localStorage.getItem("voleibol-ia")==="1"}catch(e){return false}}
+function aivList(){if(aivMem)return aivMem;try{aivMem=JSON.parse(localStorage.getItem(AIVK)||"[]")}catch(e){aivMem=[]}if(!Array.isArray(aivMem))aivMem=[];
+  const R=raw();if(R.aiv){if(R.aiv.length)aivMem=[...R.aiv,...aivMem];delete R.aiv;aivSave();save()}return aivMem}
+function aivSave(){try{localStorage.setItem(AIVK,JSON.stringify(aivMem||[]))}catch(e){toast("No queda espacio para guardar el análisis")}}
 function aivCur(){const x=aivList().find(a=>a.id===selAiv);if(!x)return null;try{return aivNorm(x.d)}catch(e){return null}}
 function aivParse(txt){txt=String(txt||"").replace(/```(json)?/gi,"");const a=txt.indexOf("{"),b=txt.lastIndexOf("}");if(a<0||b<a)throw new Error("No veo ningún JSON. Copia la respuesta completa de la IA");return JSON.parse(txt.slice(a,b+1))}
-function aivAdd(d){const n=aivNorm(d);const x={id:"ai"+Date.now().toString(36),at:Date.now(),d};aivList().unshift(x);selAiv=x.id;aivSel=0;aivT=n.rallies[0].acc[0].t-1;save();render();scrollTo(0,0);toast("Análisis importado: "+n.rallies.length+" rallies")}
+function aivAdd(d){const n=aivNorm(d);const x={id:"ai"+Date.now().toString(36),at:Date.now(),d};aivList().unshift(x);selAiv=x.id;aivSel=0;aivT=n.rallies[0].acc[0].t-1;aivSave();render();scrollTo(0,0);toast("Análisis importado: "+n.rallies.length+" rallies")}
 function aivImport(){const d=$("#dlg");d.innerHTML=`<form method="dialog" id="aif"><h2 style="margin-top:0">🤖 Importar análisis</h2><p class="muted" style="margin-top:0">Pega aquí la respuesta completa de la IA (el JSON). No pasa nada si viene con texto alrededor.</p>
   <textarea name="j" rows="9" style="width:100%;font-family:monospace;font-size:.78rem" placeholder='{ "partido": … }'></textarea>
   <p style="margin:8px 0"><label class="btn sec small" style="display:inline-block">📁 O sube el archivo .json<input type="file" accept=".json,.txt,application/json,text/plain" hidden onchange="aivFile(this)"></label></p>
@@ -991,7 +996,7 @@ function aivImport(){const d=$("#dlg");d.innerHTML=`<form method="dialog" id="ai
   d.showModal();d.onclose=()=>{if(d.returnValue!=="ok")return;try{aivAdd(aivParse($("#aif").j.value))}catch(e){toast("No he podido leerlo: "+e.message)}}}
 function aivFile(inp){const f=inp.files&&inp.files[0];if(!f)return;f.text().then(t=>{$("#aif").j.value=t})}
 function aivPrompt(){(navigator.clipboard?navigator.clipboard.writeText(AIV_PROMPT):Promise.reject()).then(()=>toast("Instrucciones copiadas. Pégalas en ChatGPT con el vídeo")).catch(()=>prompt("Copia estas instrucciones:",AIV_PROMPT))}
-function aivDel(id){if(!confirm("¿Borrar este análisis?"))return;const R=raw();R.aiv=aivList().filter(x=>x.id!==id);selAiv=null;aivStop();save();render()}
+function aivDel(id){if(!confirm("¿Borrar este análisis?"))return;aivMem=aivList().filter(x=>x.id!==id);aivSave();selAiv=null;aivStop();render()}
 function aivOpen(id){selAiv=id;aivSel=0;const n=aivCur();aivT=n?n.rallies[0].acc[0].t-1:0;aivSim=false;render();scrollTo(0,0)}
 function aivStop(){aivSim=false;cancelAnimationFrame(aivRaf);aivRaf=0;try{aivYt&&aivYt.destroy&&aivYt.destroy()}catch(e){}aivYt=null}
 /* estadísticas por equipo */
@@ -1032,7 +1037,7 @@ function vAiv(){const L=aivList();
    <ol class="aiv-steps"><li>Copia las instrucciones y pégalas en la IA junto con el vídeo o el enlace de YouTube y el minuto de inicio y fin.</li><li>Usa clips cortos (menos de 1–2 minutos): analizar vídeo con IA es caro.</li><li>Copia la respuesta entera y pégala en “Importar”.</li></ol>
    <div class="row"><button class="btn" onclick="aivImport()">📥 Importar análisis</button><button class="btn sec" onclick="aivPrompt()">📋 Copiar instrucciones para la IA</button>${L.some(x=>x.demo)?"":`<button class="btn sec" onclick="aivDemo()">👀 Ver ejemplo (Superliga)</button>`}</div></div>
    ${L.length?`<ul class="list card">${L.map(x=>{let n;try{n=aivNorm(x.d)}catch(e){n=null}return `<li class="click" onclick="aivOpen('${x.id}')"><div class="grow"><b>${n?esc(n.local)+" – "+esc(n.visit):"Análisis no válido"}</b><div class="muted">${n?esc(n.comp)+(n.comp?" · ":"")+n.rallies.length+" rallies":""} · ${new Date(x.at).toLocaleDateString("es-ES")}</div></div><span>›</span></li>`}).join("")}</ul>`:`<div class="card empty">Todavía no hay análisis. Prueba con el ejemplo de la Superliga.</div>`}`}
-function aivDemo(){const x={id:"ai"+Date.now().toString(36),at:Date.now(),demo:1,d:AIV_DEMO};aivList().unshift(x);save();aivOpen(x.id)}
+function aivDemo(){const x={id:"ai"+Date.now().toString(36),at:Date.now(),demo:1,d:AIV_DEMO};aivList().unshift(x);aivSave();aivOpen(x.id)}
 /* reproducción */
 function aivRally(i){const n=aivCur();if(!n)return;aivSel=i;aivSim=false;aivT=n.rallies[i].acc[0].t-1;try{aivYt&&aivYt.seekTo&&(aivYt.seekTo(aivT,true),aivYt.pauseVideo())}catch(e){}document.querySelectorAll(".aiv-rallies .chip").forEach(b=>b.classList.toggle("on",+b.dataset.i===i));aivPaint(true)}
 let aivAll=false;
@@ -1067,7 +1072,7 @@ function aivSeek(t){aivT=t-1;if(aivYtOk()){aivYt.seekTo(aivT,true);aivYt.playVid
 async function bindAiv(){if(tab!=="ia"||!selAiv){aivStop();return}const n=aivCur();if(!n)return;aivPaint(true);aivLoop();
   const el=$("#aivyt");if(!el||!n.vid)return;try{aivYt&&aivYt.destroy&&aivYt.destroy()}catch(e){}aivYt=null;
   try{await ytApi();if(!document.getElementById("aivyt"))return;aivYt=new YT.Player("aivyt",{videoId:n.vid,playerVars:{rel:0,playsinline:1,modestbranding:1,start:Math.max(0,Math.floor(aivT))},events:{onStateChange:()=>aivLoop()}})}catch(e){}}
-function vIa(){return vAiv()}
+function vIa(){if(!aivOn()){tab="more";return vMore()}return vAiv()}
 /* ---------- v31: trayectoria, perfil externo y exjugadores del club ---------- */
 function safeUrl(u){u=String(u||"").trim();if(!u)return "";if(!/^https?:\/\//i.test(u))u="https://"+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:""}catch(e){return ""}}
 function linkName(u){try{const h=new URL(u).hostname.replace(/^www\./,"");return /volleybox/.test(h)?"Volleybox":/instagram/.test(h)?"Instagram":/rfevb/.test(h)?"RFEVB":/fcanvb|leverade/.test(h)?"Federación":h}catch(e){return "Perfil"}}
@@ -2592,6 +2597,7 @@ async function confirmPage(sid,url){
 
 /* ---------- arranque ---------- */
 const QP=new URLSearchParams(location.search);
+if(QP.get("ia")==="on"||QP.get("ia")==="off"){try{if(QP.get("ia")==="on")localStorage.setItem("voleibol-ia","1");else localStorage.removeItem("voleibol-ia")}catch(e){}const on=QP.get("ia")==="on";QP.delete("ia");try{history.replaceState(null,"",location.pathname+(QP.toString()?"?"+QP:""))}catch(e){}setTimeout(()=>toast(on?"Análisis con IA activado solo en este dispositivo (Más)":"Análisis con IA desactivado en este dispositivo"),600)}
 if(QP.get("c")&&QP.get("s")){confirmPage(QP.get("c"),QP.get("s"))}
 else if(QP.get("w")&&QP.get("s")){wellPage(QP.get("w"),QP.get("s"))}
 else if(QP.get("live")&&QP.get("s")){livePage(QP.get("live"),QP.get("s"))}
