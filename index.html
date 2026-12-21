@@ -400,6 +400,14 @@ body.simple .advh{display:none!important}body.simple #tabs button[data-t=ex]{dis
 #printArea .pr-lines div{border-bottom:1px solid #bbb;height:10mm}.scv-sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.scv-sets label{font-size:.8rem;color:var(--muted);display:grid;gap:4px;margin:0}.scv-list{display:grid;gap:6px;margin-top:10px;max-height:420px;overflow-y:auto}.scv-list button{display:flex;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:12px;padding:8px 10px;font:inherit;font-size:.9rem;cursor:pointer;min-height:48px}.scv-list button.on{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}.scv-list small{display:block;color:var(--muted);font-size:.76rem}.scv-list i{background:var(--q);flex:none;width:10px;height:10px;border-radius:50%}
 .career{list-style:none;margin:0;padding:0 0 0 14px;border-left:3px solid var(--brand);display:grid;gap:10px}.career li{display:flex;align-items:center;gap:10px;position:relative}.career li:before{content:"";position:absolute;left:-21px;width:11px;height:11px;border-radius:50%;background:var(--brand);border:2px solid var(--bg)}.career .cy{font-family:"Barlow Condensed",sans-serif;font-weight:700;min-width:62px;color:var(--muted)}
 #vdock{position:fixed;top:0;left:0;right:0;z-index:200;background:#000;box-shadow:0 6px 20px rgba(0,0,0,.5)}#vdock .vd-in{max-width:720px;margin:0 auto;aspect-ratio:16/9;max-height:42vh}#vdock .vd-in>*{width:100%;height:100%;border:0;display:block}#vdock .vd-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:720px;margin:0 auto;padding:6px 10px;color:#fff;font-size:.85rem}#vdock .vd-bar button{background:#B12C24;color:#fff;border:0;border-radius:10px;padding:6px 12px;font:inherit;cursor:pointer}body.vdocked{padding-top:calc(min(42vh,min(100vw,720px)*9/16) + 40px)}.scv-sug{display:flex;gap:10px;align-items:center;border:1px solid var(--brand);border-radius:14px;padding:10px}.scv-sug img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none}.scv-sug small{display:block;color:var(--muted);font-size:.75rem}.scv-sug b{display:block;margin:2px 0 8px;line-height:1.25}
+.aiv-play{display:grid;grid-template-columns:1fr;gap:10px}.aiv-yt{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}.aiv-yt iframe,.aiv-yt>div{position:absolute;inset:0;width:100%;height:100%}.aiv-court{display:flex;justify-content:center}#aivcourt{width:100%;max-width:300px;height:auto}
+@media(min-width:760px){.aiv-play{grid-template-columns:1.7fr 1fr;align-items:center}}
+.ac-bg{fill:#1b1416}.ac-court{fill:var(--court,#b8642f);stroke:#f4e9df;stroke-width:1}.ac-l{stroke:#f4e9df;stroke-width:.6;opacity:.8}.ac-net{stroke:#fff;stroke-width:1.6}.ac-t{fill:#fff;font-size:7px;font-weight:700;text-anchor:middle;font-family:inherit}
+.ac-arr{stroke-width:1.1;opacity:.28;stroke-dasharray:2 1.5}.ac-arr.local{stroke:#ff4d4d}.ac-arr.visitante{stroke:#fff}.ac-arr.cur{opacity:1;stroke-width:1.8;stroke-dasharray:none}.ac-end{opacity:.35}.ac-end.local{fill:#ff4d4d}.ac-end.visitante{fill:#fff}.ac-end.cur{opacity:1}
+.ac-ball{fill:#ffd60a;stroke:#1b1416;stroke-width:.8}.ac-who{stroke:#fff;stroke-width:.8}.ac-g.local .ac-who{fill:#d11a2a}.ac-g.visitante .ac-who{fill:#333}.ac-dor{fill:#fff;font-size:5.5px;font-weight:800;text-anchor:middle}
+.aiv-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 2px;vertical-align:middle;border:1px solid var(--line)}.aiv-dot.local{background:#d11a2a}.aiv-dot.visitante{background:#333}
+.aiv-acts{list-style:none;padding:0;margin:10px 0 0;font-size:.85rem}.aiv-acts li{padding:6px 8px;border-radius:8px;cursor:pointer;border-bottom:1px solid var(--line)}.aiv-acts li.cur{background:color-mix(in srgb,var(--brand) 18%,transparent)}.aiv-tm{font-variant-numeric:tabular-nums;color:var(--muted);margin-right:4px;font-size:.78rem}.aiv-acts .pill{border-color:var(--q)}.aiv-win{cursor:default!important;font-weight:600}
+.aiv-teams{display:grid;gap:14px}@media(min-width:760px){.aiv-teams{grid-template-columns:1fr 1fr}}.aiv-team h3{margin:0 0 4px;padding-left:8px;border-left:4px solid #d11a2a}.aiv-team.visitante h3{border-color:#333}.aq{font-weight:700;color:var(--q);font-size:.75rem}.aiv-steps{margin:4px 0 12px;padding-left:20px;font-size:.88rem}.aiv-steps li{margin:3px 0}
 </style>
 </head>
 <body>
@@ -428,7 +436,7 @@ const SMKEY="voleibol-simple";let simple=(()=>{try{return localStorage.getItem(S
 const adv=h=>simple?"":h;
 function setSimple(v){simple=!!v;try{localStorage.setItem(SMKEY,v?"1":"0")}catch(e){}render();scrollTo(0,0);toast(v?"Modo sencillo activado":"Funciones avanzadas a la vista")}
 function simpleCard(){return simple?`<div class="card smcard"><b>🧩 Modo sencillo</b><p class="muted" style="margin:4px 0 10px">Ves lo que se usa en pista: calendario, convocatoria, pasar lista, plantilla, táctica, estadísticas y liga. Cuotas, vídeos, notas, ejercicios, fuerza y pruebas físicas siguen ahí, guardados.</p><button class="btn sec" onclick="setSimple(false)">Mostrar funciones avanzadas</button></div>`:`<div class="card smcard"><b>🧩 Funciones avanzadas a la vista</b><p class="muted" style="margin:4px 0 10px">Si prefieres ver solo lo básico, vuelve al modo sencillo. No se pierde nada.</p><button class="btn sec" onclick="setSimple(true)">Volver al modo sencillo</button></div>`}
-const MORE=["videos","stats","notes","money","settings","leagues","board"];
+const MORE=["videos","stats","notes","money","settings","leagues","board","ia"];
 let rotTab="sys";
 const POSC={Colocador:"#f59e0b",Opuesto:"#dc2626",Receptor:"#1f6feb",Central:"#16a34a","Líbero":"#7c3aed",Otro:"#64748b"};
 const POSN={Colocador:"Colocadoras",Opuesto:"Opuestas",Receptor:"Receptoras",Central:"Centrales","Líbero":"Líberos",Otro:"Otras"};
@@ -553,19 +561,19 @@ const present=(s,pid)=>s.att[pid]==="P"||s.att[pid]==="T";
 const evs=s=>(s.ev=s.ev||[]);
 function keepScroll(f){const y=scrollY;const open=[...document.querySelectorAll("#app details")].map(d=>d.open);f();render();document.querySelectorAll("#app details").forEach((d,i)=>{if(open[i]!==undefined)d.open=open[i]});scrollTo(0,y)}
 
-function go(t){if(t==="board"){t="rot";rotTab="board"}if(t==="ex"&&tab==="ex")selExercise=null;tab=t;selAlum=null;if(vrec)stopVidRec(true);selSession=null;selSlot=null;selPlayer=null;selLeague=null;selTeam=null;render();scrollTo(0,0);const A=$("#app");A.classList.remove("enter");void A.offsetWidth;if(tab!=="rot")A.classList.add("enter")}
+function go(t){if(tab==="ia"&&t!=="ia"){aivStop();selAiv=null}if(t==="board"){t="rot";rotTab="board"}if(t==="ex"&&tab==="ex")selExercise=null;tab=t;selAlum=null;if(vrec)stopVidRec(true);selSession=null;selSlot=null;selPlayer=null;selLeague=null;selTeam=null;render();scrollTo(0,0);const A=$("#app");A.classList.remove("enter");void A.offsetWidth;if(tab!=="rot")A.classList.add("enter")}
 function render(){
   if(autoSplit()){save();setTimeout(()=>toast("He separado la plantilla en "+root.teams.length+" equipos. Toca el nombre de arriba para cambiar."),400)}
-  const myT=(db.leagues||[]).map(L=>L.teams.find(t=>t.mine)).find(t=>t&&t.logo);const TT={home:"Inicio",cal:"Calendario",roster:"Plantilla",stats:"Estadísticas",more:"Más",videos:"Vídeos",rot:"Táctica",ex:"Ejercicios",leagues:"Ligas",board:"Pizarra táctica",notes:"Notas",money:"Cuotas y gastos",settings:"Ajustes",guide:"Guía",alumni:"Exjugadores"};
+  const myT=(db.leagues||[]).map(L=>L.teams.find(t=>t.mine)).find(t=>t&&t.logo);const TT={home:"Inicio",cal:"Calendario",roster:"Plantilla",stats:"Estadísticas",more:"Más",videos:"Vídeos",rot:"Táctica",ex:"Ejercicios",leagues:"Ligas",board:"Pizarra táctica",notes:"Notas",money:"Cuotas y gastos",settings:"Ajustes",guide:"Guía",alumni:"Exjugadores",ia:"Análisis con IA"};
   $("#teamTitle").innerHTML=`<img src="crest.png" alt="">`+`<span>${esc(db.team||"Mi equipo")}<small><b class="tsel">${esc(teamName(curTeam(),true))} ▾</b> · ${TT[tab]||""}</small></span>`;$("#teamTitle").onclick=openTeams;
   $("#app").classList.toggle("dash",tab==="home");document.body.classList.toggle("simple",simple);
   const navTab=MORE.includes(tab)?"more":tab;
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===navTab));
-  const V={home:vHome,cal:vCal,roster:vRoster,stats:vStats,more:vMore,videos:vVideos,rot:vRot,ex:vEx,leagues:vLeagues,board:vBoard,notes:vNotes,money:vMoney,settings:vSettings,guide:vGuide,alumni:vAlumni};
+  const V={home:vHome,cal:vCal,roster:vRoster,stats:vStats,more:vMore,videos:vVideos,rot:vRot,ex:vEx,leagues:vLeagues,board:vBoard,notes:vNotes,money:vMoney,settings:vSettings,guide:vGuide,alumni:vAlumni,ia:vIa};
   let h=V[tab]();
   if(MORE.includes(tab)&&!(tab==="leagues"&&selLeague))h=`<div class="row" style="margin-bottom:10px"><button class="btn sec small" onclick="go('more')">‹ Más</button></div>`+h;
   $("#app").innerHTML=h;
-  document.body.classList.toggle("bfull",boardFull&&tab==="rot"&&rotTab==="board");if(tab==="rot"&&rotTab==="board")bindBoard();bindMap();if(tab==="rot"&&rotTab==="sys")bindSystems();
+  document.body.classList.toggle("bfull",boardFull&&tab==="rot"&&rotTab==="board");if(tab==="rot"&&rotTab==="board")bindBoard();bindMap();if(tab==="rot"&&rotTab==="sys")bindSystems();bindAiv();
   syncDot();
 }
 document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(b.dataset.t)});
@@ -630,7 +638,7 @@ function vGuide(){return `<div class="card"><h2 style="margin-top:0">📖 Guía 
 function guideFilter(q){q=norm(q||"");let n=0;document.querySelectorAll("details.guide").forEach(d=>{const hit=!q||norm(d.textContent).includes(q);d.hidden=!hit;if(hit)n++;if(q)d.open=hit});const g=$("#gnone");if(g)g.hidden=n>0}
 function vMore(){
   const t=(k,i,n,d)=>`<button class="tile" onclick="go('${k}')"><span>${i}</span><b>${n}</b><small>${d}</small></button>`;
-  ensureLeagues();if(simple)return `<div class="tiles">${t("stats","📊","Estadísticas","Temporada, jugadores y partidos")}${t("leagues","🏆","Ligas","Clasificación y rivales")}${t("alumni","⭐","Exjugadores",(raw().alumni||[]).length+" en la lista")}${t("guide","📖","Guía rápida","Cómo se usa cada cosa")}<a class="tile" style="text-decoration:none" href="https://www.youtube.com/@clubvoleibolyejarafe" target="_blank" rel="noopener"><span>▶️</span><b>Canal de YouTube</b><small>Partidos del club grabados</small></a>${t("settings","⚙️","Datos y Google",sync.url?"Conectado a Google":"Sin conectar")}</div>`+simpleCard();return `<div class="tiles">${t("stats","📊","Estadísticas","Temporada, jugadores y partidos")}${t("leagues","🏆","Ligas",db.leagues.length+" competiciones")}${t("alumni","⭐","Exjugadores",(raw().alumni||[]).length+" en la lista")}${t("videos","🎬","Vídeos",db.videos.length+" guardados")}${t("notes","📝","Notas",db.notes.length+" notas")}${t("money","💶","Cuotas y gastos","Saldo "+eur(balance()))}${t("settings","⚙️","Datos y Google",sync.url?"Conectado a Google":"Sin conectar")}${t("guide","📖","Guía rápida","Cómo se usa cada cosa")}<a class="tile" style="text-decoration:none" href="https://www.youtube.com/@clubvoleibolyejarafe" target="_blank" rel="noopener"><span>▶️</span><b>Canal de YouTube</b><small>Partidos del club grabados</small></a></div>`+simpleCard();
+  ensureLeagues();if(simple)return `<div class="tiles">${t("stats","📊","Estadísticas","Temporada, jugadores y partidos")}${t("leagues","🏆","Ligas","Clasificación y rivales")}${t("alumni","⭐","Exjugadores",(raw().alumni||[]).length+" en la lista")}${t("guide","📖","Guía rápida","Cómo se usa cada cosa")}<a class="tile" style="text-decoration:none" href="https://www.youtube.com/@clubvoleibolyejarafe" target="_blank" rel="noopener"><span>▶️</span><b>Canal de YouTube</b><small>Partidos del club grabados</small></a>${t("settings","⚙️","Datos y Google",sync.url?"Conectado a Google":"Sin conectar")}</div>`+simpleCard();return `<div class="tiles">${t("stats","📊","Estadísticas","Temporada, jugadores y partidos")}${t("leagues","🏆","Ligas",db.leagues.length+" competiciones")}${t("alumni","⭐","Exjugadores",(raw().alumni||[]).length+" en la lista")}${t("ia","🤖","Análisis con IA",(raw().aiv||[]).length?(raw().aiv||[]).length+" análisis":"Vídeo → pista 2D")}${t("videos","🎬","Vídeos",db.videos.length+" guardados")}${t("notes","📝","Notas",db.notes.length+" notas")}${t("money","💶","Cuotas y gastos","Saldo "+eur(balance()))}${t("settings","⚙️","Datos y Google",sync.url?"Conectado a Google":"Sin conectar")}${t("guide","📖","Guía rápida","Cómo se usa cada cosa")}<a class="tile" style="text-decoration:none" href="https://www.youtube.com/@clubvoleibolyejarafe" target="_blank" rel="noopener"><span>▶️</span><b>Canal de YouTube</b><small>Partidos del club grabados</small></a></div>`+simpleCard();
 }
 
 /* ---------- PLANTILLA ---------- */
@@ -930,6 +938,136 @@ function vidRecHtml(s){const set=s.set||1;let ps=sortedPlayers().filter(p=>prese
    <div class="seg" style="margin-bottom:8px">${[1,2,3,4,5].map(n=>`<button class="${n===set?"on":""}" onclick="setSet('${s.id}',${n})">Set ${n}</button>`).join("")}</div>
    ${scoutLive(s,set,ps)}
    <div class="row" style="margin-top:10px"><button class="btn sec" onclick="undoEv('${s.id}')">↶ Deshacer último</button><button class="btn sec" onclick="stopVidRec()">Terminar</button></div></div>`}
+/* ---------- v35: análisis de vídeo con IA (Astra / ChatGPT) y repetición 2D ---------- */
+// La IA devuelve un JSON toque a toque (ver AIV_PROMPT). Se guarda club-wide en raw().aiv=[{id,at,d}].
+const AIV_PROMPT=`Analiza este vídeo de voleibol. Quiero un scouting toque a toque estilo DataVolley. Devuelve SOLO un JSON válido con esta forma, sin texto alrededor:
+
+{
+  "partido": {"local": "Equipo local", "visitante": "Equipo visitante", "competicion": "Liga", "video_url": "https://www.youtube.com/watch?v=...", "inicio_clip_s": 0},
+  "jugadores": [
+    {"equipo": "local", "dorsal": 7, "nombre": "", "posicion": "Colocador|Opuesto|Central|Receptor|Líbero|Desconocida"}
+  ],
+  "rallies": [
+    {
+      "n": 1, "set": 1, "marcador_antes": "12-10", "saca": "local", "rotacion_local": 1, "gana": "visitante",
+      "acciones": [
+        {"t": 3.4, "equipo": "local", "dorsal": 7, "fundamento": "S", "calidad": "+",
+         "zona_origen": 1, "zona_destino": 5, "tipo": "salto flotante",
+         "x_origen": 0.5, "y_origen": -0.1, "x_destino": 0.2, "y_destino": 0.85, "confianza": 0.8}
+      ]
+    }
+  ],
+  "dudas": ["segundos del vídeo donde no estás seguro de dorsal o calidad"]
+}
+
+Reglas:
+- t = segundo exacto del vídeo original en que ocurre el toque (con un decimal).
+- fundamento: S saque, R recepción, C colocación, A ataque, B bloqueo, D defensa (incluye free ball y cobertura).
+- calidad (símbolos DataVolley): # punto/perfecto, + positivo, ! regular, - negativo, = error. Recepción: # perfecta, + buena, ! sin primer tiempo, - muy mala, = ace recibido. Ataque: # punto, + sigue a favor, ! sigue neutro, - bloqueado o fácil de defender, = error o bloqueado a punto.
+- Zonas 1-6 estándar vistas desde el campo del equipo que hace la acción (1 zaguero derecho, 4 delantero izquierdo, 6 zaguero centro).
+- Coordenadas x/y de 0 a 1: x de izquierda a derecha mirando desde detrás del campo local; y de 0 (fondo local) a 1 (fondo visitante), 0.5 es la red. Si no puedes estimarlas, pon null.
+- rotacion_local: posición (1-6) del colocador local en ese rally si se puede deducir; si no, null.
+- No inventes dorsales: si no se ve, pon null y añádelo a "dudas".
+- Incluye TODOS los toques de ambos equipos, en orden. Excluye las repeticiones de la retransmisión.`;
+const AIV_DEMO={"partido":{"local":"CV Guaguas","visitante":"Grupo Herce Soria","competicion":"Superliga Masculina · J10 (ejemplo)","video_url":"https://www.youtube.com/watch?v=ZuhEMwlZLlg","inicio_clip_s":1666},"jugadores":[{"equipo":"local","dorsal":7,"posicion":"Colocador"},{"equipo":"local","dorsal":18},{"equipo":"visitante","dorsal":10,"nombre":"Rubén"},{"equipo":"visitante","dorsal":29,"nombre":"Kolb"},{"equipo":"visitante","dorsal":55,"posicion":"Líbero"}],"rallies":[{"n":1,"set":1,"marcador_antes":"14-10","saca":"local","gana":"visitante","acciones":[{"t":1669.8,"equipo":"local","dorsal":18,"fundamento":"S","calidad":"-","tipo":"salto flotante","x_origen":0.18,"y_origen":0,"x_destino":0.13,"y_destino":0.84},{"t":1670.8,"equipo":"visitante","dorsal":55,"fundamento":"R","calidad":"+","tipo":"antebrazos","x_origen":0.13,"y_origen":0.84,"x_destino":0.42,"y_destino":0.62},{"t":1672.1,"equipo":"visitante","dorsal":null,"fundamento":"C","calidad":"#","tipo":"dedos en suspensión, primer tiempo","x_origen":0.42,"y_origen":0.62,"x_destino":0.47,"y_destino":0.56},{"t":1672.5,"equipo":"visitante","dorsal":null,"fundamento":"A","calidad":"#","tipo":"remate de primer tiempo","x_origen":0.47,"y_origen":0.56,"x_destino":0.88,"y_destino":0.31}]},{"n":2,"set":1,"marcador_antes":"14-11","saca":"visitante","gana":"visitante","acciones":[{"t":1697.1,"equipo":"visitante","dorsal":null,"fundamento":"S","calidad":"-","tipo":"salto potente","x_origen":0.15,"y_origen":1,"x_destino":0.27,"y_destino":0.16},{"t":1698.1,"equipo":"local","dorsal":null,"fundamento":"R","calidad":"#","tipo":"antebrazos","x_origen":0.27,"y_origen":0.16,"x_destino":0.43,"y_destino":0.47},{"t":1699.5,"equipo":"local","dorsal":7,"fundamento":"C","calidad":"+","tipo":"rápida a cuatro","x_origen":0.43,"y_origen":0.47,"x_destino":0.16,"y_destino":0.45},{"t":1699.8,"equipo":"local","dorsal":null,"fundamento":"A","calidad":"=","tipo":"remate bloqueado a punto","x_origen":0.16,"y_origen":0.45,"x_destino":0.17,"y_destino":0.51},{"t":1699.9,"equipo":"visitante","dorsal":null,"fundamento":"B","calidad":"#","tipo":"bloqueo doble","x_origen":0.17,"y_origen":0.51,"x_destino":0.46,"y_destino":0.26}]},{"n":3,"set":1,"marcador_antes":"14-12","saca":"visitante","gana":"visitante","acciones":[{"t":1720.3,"equipo":"visitante","dorsal":null,"fundamento":"S","calidad":"#","tipo":"salto potente, ace","x_origen":0.15,"y_origen":1,"x_destino":0.31,"y_destino":0.15},{"t":1721.2,"equipo":"local","dorsal":null,"fundamento":"R","calidad":"=","tipo":"recepción desviada","x_origen":0.31,"y_origen":0.15,"x_destino":null,"y_destino":null}]}],"dudas":["Dorsales del colocador, atacante y sacador visitante sin confirmar.","En el bloqueo del rally 2 no se distingue cuál de los dos bloqueadores toca.","No se ha podido deducir la rotación del colocador local."]};
+let selAiv=null,aivSel=0,aivT=0,aivSim=false,aivYt=null,aivRaf=0,aivLast=0;
+const aivNum=v=>typeof v==="number"&&isFinite(v)?v:(v!=null&&v!==""&&isFinite(+v)?+v:null);
+const aivSide=v=>/^v|^vis|away|rival/i.test(String(v||""))?"visitante":"local";
+function aivNorm(d){if(!d||typeof d!=="object"||!Array.isArray(d.rallies))throw new Error("No encuentro la lista de rallies en el texto");
+  const P=d.partido||{};const rallies=d.rallies.map((r,i)=>{const acc=(Array.isArray(r&&r.acciones)?r.acciones:[]).map(a=>({t:aivNum(a.t),eq:aivSide(a.equipo),dor:aivNum(a.dorsal),f:String(a.fundamento||"").trim().toUpperCase().slice(0,1),q:SQ.includes(String(a.calidad||"").trim())?String(a.calidad).trim():"!",tipo:String(a.tipo||""),x0:aivNum(a.x_origen),y0:aivNum(a.y_origen),x1:aivNum(a.x_destino),y1:aivNum(a.y_destino),c:aivNum(a.confianza)})).filter(a=>a.t!=null&&SK[a.f]).sort((a,b)=>a.t-b.t);
+    return {n:aivNum(r.n)||i+1,set:aivNum(r.set)||1,sc:String(r.marcador_antes||""),srv:r.saca?aivSide(r.saca):(acc[0]&&acc[0].f==="S"?acc[0].eq:null),win:r.gana?aivSide(r.gana):null,rot:aivNum(r.rotacion_local),acc}}).filter(r=>r.acc.length);
+  if(!rallies.length)throw new Error("El análisis no tiene ningún toque. ¿La IA llegó a ver el vídeo?");
+  const names={};(Array.isArray(d.jugadores)?d.jugadores:[]).forEach(j=>{const k=aivSide(j.equipo)+"|"+aivNum(j.dorsal);names[k]={n:String(j.nombre||""),pos:String(j.posicion||"")}});
+  return {local:String(P.local||"Local"),visit:String(P.visitante||"Visitante"),comp:String(P.competicion||""),vid:ytId(P.video_url||"")||"",rallies,names,dudas:(Array.isArray(d.dudas)?d.dudas:[]).map(String).slice(0,40)}}
+function aivList(){const R=raw();R.aiv=R.aiv||[];return R.aiv}
+function aivCur(){const x=aivList().find(a=>a.id===selAiv);if(!x)return null;try{return aivNorm(x.d)}catch(e){return null}}
+function aivParse(txt){txt=String(txt||"").replace(/```(json)?/gi,"");const a=txt.indexOf("{"),b=txt.lastIndexOf("}");if(a<0||b<a)throw new Error("No veo ningún JSON. Copia la respuesta completa de la IA");return JSON.parse(txt.slice(a,b+1))}
+function aivAdd(d){const n=aivNorm(d);const x={id:"ai"+Date.now().toString(36),at:Date.now(),d};aivList().unshift(x);selAiv=x.id;aivSel=0;aivT=n.rallies[0].acc[0].t-1;save();render();scrollTo(0,0);toast("Análisis importado: "+n.rallies.length+" rallies")}
+function aivImport(){const d=$("#dlg");d.innerHTML=`<form method="dialog" id="aif"><h2 style="margin-top:0">🤖 Importar análisis</h2><p class="muted" style="margin-top:0">Pega aquí la respuesta completa de la IA (el JSON). No pasa nada si viene con texto alrededor.</p>
+  <textarea name="j" rows="9" style="width:100%;font-family:monospace;font-size:.78rem" placeholder='{ "partido": … }'></textarea>
+  <p style="margin:8px 0"><label class="btn sec small" style="display:inline-block">📁 O sube el archivo .json<input type="file" accept=".json,.txt,application/json,text/plain" hidden onchange="aivFile(this)"></label></p>
+  <p id="aierr" class="muted" style="color:var(--bad)"></p>
+  <div class="row"><button class="btn" value="ok">Importar</button><button class="btn sec" value="no" formnovalidate>Cancelar</button></div></form>`;
+  d.showModal();d.onclose=()=>{if(d.returnValue!=="ok")return;try{aivAdd(aivParse($("#aif").j.value))}catch(e){toast("No he podido leerlo: "+e.message)}}}
+function aivFile(inp){const f=inp.files&&inp.files[0];if(!f)return;f.text().then(t=>{$("#aif").j.value=t})}
+function aivPrompt(){(navigator.clipboard?navigator.clipboard.writeText(AIV_PROMPT):Promise.reject()).then(()=>toast("Instrucciones copiadas. Pégalas en ChatGPT con el vídeo")).catch(()=>prompt("Copia estas instrucciones:",AIV_PROMPT))}
+function aivDel(id){if(!confirm("¿Borrar este análisis?"))return;const R=raw();R.aiv=aivList().filter(x=>x.id!==id);selAiv=null;aivStop();save();render()}
+function aivOpen(id){selAiv=id;aivSel=0;const n=aivCur();aivT=n?n.rallies[0].acc[0].t-1:0;aivSim=false;render();scrollTo(0,0)}
+function aivStop(){aivSim=false;cancelAnimationFrame(aivRaf);aivRaf=0;try{aivYt&&aivYt.destroy&&aivYt.destroy()}catch(e){}aivYt=null}
+/* estadísticas por equipo */
+function aivStats(n,side){const K={};Object.keys(SK).forEach(k=>K[k]=[0,0,0,0,0]);let won=0,rec=0,so=0,srv=0,bp=0,oppErr=0;const P={};
+  n.rallies.forEach(r=>{if(r.win===side)won++;if(r.srv&&r.srv!==side){rec++;if(r.win===side)so++}if(r.srv===side){srv++;if(r.win===side)bp++}
+    r.acc.forEach(a=>{if(a.eq===side){K[a.f][SQ.indexOf(a.q)]++;const k=a.dor==null?"?":a.dor;const p=P[k]=P[k]||{dor:a.dor,K:{}};const c=p.K[a.f]=p.K[a.f]||[0,0,0,0,0];c[SQ.indexOf(a.q)]++}else if(a.q==="="&&"SAC".includes(a.f))oppErr++})});
+  const nA=scN(K.A),nR=scN(K.R),nS=scN(K.S);
+  return {K,P,won,rec,so,srv,bp,nA,nR,nS,akp:scPc(K.A[0],nA),aeff:nA?Math.round((K.A[0]-K.A[4])*100/nA)+"%":"–",rpos:scPc(K.R[0]+K.R[1],nR),ace:K.S[0],se:K.S[4],blk:K.B[0],oppErr}}
+function aivInsights(n,L,V){const out=[];const nm={local:n.local,visitante:n.visit};const tot=n.rallies.length;const st={local:L,visitante:V};
+  const lead=L.won>V.won?"local":V.won>L.won?"visitante":null;out.push(lead?`<b>${esc(nm[lead])}</b> gana ${st[lead].won} de ${tot} rallies analizados.`:`Reparto igualado: ${L.won}–${V.won} en ${tot} rallies.`);
+  ["local","visitante"].forEach(s=>{const x=st[s];const pts=[];if(x.ace)pts.push(x.ace+" ace"+(x.ace>1?"s":""));if(x.K.A[0])pts.push(x.K.A[0]+" en ataque");if(x.blk)pts.push(x.blk+" de bloqueo");if(x.oppErr)pts.push(x.oppErr+" por error rival");if(pts.length)out.push(`Puntos de <b>${esc(nm[s])}</b>: ${pts.join(", ")}.`)});
+  ["local","visitante"].forEach(s=>{const x=st[s];if(x.nR>=2&&x.K.R[4]+x.K.R[3]>=Math.ceil(x.nR/2))out.push(`⚠️ <b>${esc(nm[s])}</b> sufre en recepción: ${x.K.R[4]+x.K.R[3]} de ${x.nR} malas o error.`);if(x.nA&&x.K.A[4]>=x.K.A[0]&&x.K.A[4])out.push(`⚠️ <b>${esc(nm[s])}</b> falla o le bloquean tanto como anota en ataque (${x.K.A[0]} puntos, ${x.K.A[4]} errores).`)});
+  if(tot<8)out.push(`<span class="muted">Con ${tot} rallies es solo una muestra: sirve para ver el sistema, no para sacar porcentajes fiables.</span>`);return out}
+/* pista 2D */
+const AX=x=>10+Math.max(-0.08,Math.min(1.08,x))*100,AY=y=>200-Math.max(-0.1,Math.min(1.1,y))*180;
+function aivCourtSvg(n){return `<svg id="aivcourt" viewBox="0 0 120 220" role="img" aria-label="Repetición 2D del rally"><rect x="0" y="0" width="120" height="220" rx="6" class="ac-bg"/><rect x="10" y="20" width="100" height="180" class="ac-court"/><line x1="10" y1="80" x2="110" y2="80" class="ac-l"/><line x1="10" y1="140" x2="110" y2="140" class="ac-l"/><line x1="4" y1="110" x2="116" y2="110" class="ac-net"/>
+  <text x="60" y="13" class="ac-t">${esc(n.visit)}</text><text x="60" y="214" class="ac-t">${esc(n.local)}</text><g id="aivarrows"></g><g id="aivwho"><circle r="6" class="ac-who"/><text class="ac-dor" dy="2.2"></text></g><circle id="aivball" r="3.2" class="ac-ball"/></svg>`}
+function aivActLabel(n,a){const nm=n.names[a.eq+"|"+a.dor];return `${a.dor!=null?"#"+a.dor:"?"}${nm&&nm.n?" "+nm.n:""}`}
+function vAiv(){const L=aivList();
+  if(selAiv){const n=aivCur();if(!n){selAiv=null;return vAiv()}const ls=aivStats(n,"local"),vs=aivStats(n,"visitante");const item=L.find(x=>x.id===selAiv);
+    const kp=(v,l)=>`<div><b>${v}</b><small>${l}</small></div>`;
+    const teamCard=(s,x,name)=>`<div class="aiv-team ${s}"><h3>${esc(name)}</h3><div class="rstats sc-k">${kp(x.won+"/"+n.rallies.length,"rallies ganados")}${x.rec?kp(scPc(x.so,x.rec),"side-out"):""}${x.nR?kp(x.rpos,"recepción positiva"):""}${x.nA?kp(x.akp,"ataque en punto"):""}${x.nS?kp(x.ace+"/"+x.se,"aces / err. saque"):""}${x.blk?kp(x.blk,"puntos de bloqueo"):""}</div>
+      ${Object.keys(SK).map(k=>{const a=x.K[k],tot=scN(a);return tot?`<div class="sc-bar"><span>${SK[k]} <b>${tot}</b></span><div>${a.map((v,i)=>v?`<i class="q${i}" style="width:${v*100/tot}%" title="${SQ[i]} ${v}"></i>`:"").join("")}</div></div>`:""}).join("")}</div>`;
+    const prow=(s,name,x)=>Object.values(x.P).sort((a,b)=>(a.dor??999)-(b.dor??999)).map(p=>{const nm=n.names[s+"|"+p.dor];const c=k=>{const a=p.K[k];return a?`${scN(a)}${a[0]?` <span class="q0 aq">${a[0]}#</span>`:""}${a[4]?` <span class="q4 aq">${a[4]}=</span>`:""}`:""};return `<tr><td style="text-align:left"><span class="aiv-dot ${s}"></span>${p.dor!=null?esc(p.dor):"¿?"} ${esc(nm&&nm.n||"")}<small class="muted"> ${esc(nm&&nm.pos&&nm.pos!=="Desconocida"?nm.pos:"")}</small></td>${Object.keys(SK).map(k=>`<td>${c(k)}</td>`).join("")}</tr>`}).join("");
+    return `<div class="row" style="margin-bottom:10px"><button class="btn sec small" onclick="selAiv=null;aivStop();render()">‹ Análisis con IA</button></div>
+    <div class="card"><h2 style="margin-top:0">🤖 ${esc(n.local)} – ${esc(n.visit)}</h2><p class="muted" style="margin-top:-6px">${esc(n.comp)}${n.comp?" · ":""}${n.rallies.length} rallies · ${n.rallies.reduce((s,r)=>s+r.acc.length,0)} toques · importado ${new Date(item.at).toLocaleDateString("es-ES")}</p>
+     <div class="aiv-play">${n.vid?`<div class="aiv-yt"><div id="aivyt"></div></div>`:""}<div class="aiv-court">${aivCourtSvg(n)}</div></div>
+     <div class="chips aiv-rallies" style="margin:10px 0 6px">${n.rallies.map((r,i)=>`<button class="chip ${i===aivSel?"on":""}" data-i="${i}" onclick="aivRally(${i})">Rally ${esc(r.n)}${r.sc?" · "+esc(r.sc):""} ${r.win?`<span class="aiv-dot ${r.win}"></span>`:""}</button>`).join("")}</div>
+     <div class="row"><button class="btn" onclick="aivPlay()">▶ Ver rally</button><button class="btn sec" onclick="aivPlayAll()">⏭ Todos seguidos</button></div>
+     <ol class="aiv-acts" id="aivacts"></ol>
+     <div class="legend" style="margin-top:6px"><span><span class="aiv-dot local"></span>${esc(n.local)}</span><span><span class="aiv-dot visitante"></span>${esc(n.visit)}</span>${SQ.map((q,i)=>`<span><i class="q${i}"></i>${q}</span>`).join("")}</div></div>
+    <div class="card sc-ins"><h3 style="margin-top:0">💡 Qué se ve</h3><ul>${aivInsights(n,ls,vs).map(t=>`<li><span>•</span><div>${t}</div></li>`).join("")}</ul></div>
+    <div class="card scoutcard"><h2 style="margin-top:0">📊 Equipo a equipo</h2><div class="aiv-teams">${teamCard("local",ls,n.local)}${teamCard("visitante",vs,n.visit)}</div><div class="legend" style="margin:8px 0 0">${SQ.map((q,i)=>`<span><i class="q${i}"></i>${q} ${["perfecto o punto","bueno","normal","malo","error"][i]}</span>`).join("")}</div></div>
+    <div class="card"><h2 style="margin-top:0">👥 Jugador a jugador</h2><div style="overflow-x:auto"><table class="tbl sctbl"><thead><tr><th style="text-align:left">Dorsal</th>${Object.keys(SK).map(k=>`<th>${SK[k].slice(0,3)}</th>`).join("")}</tr></thead><tbody>${prow("local",n.local,ls)}${prow("visitante",n.visit,vs)}</tbody></table></div><p class="muted" style="margin-bottom:0">“¿?” = la IA no pudo leer el dorsal.</p></div>
+    ${n.dudas.length?`<details class="card"><summary><b>❓ Dudas de la IA (${n.dudas.length})</b></summary><ul>${n.dudas.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="muted">Revísalas en el vídeo: la IA acierta mucho en clips cortos, pero puede confundir dorsales.</p></details>`:""}
+    <div class="row"><button class="btn sec small" onclick="download('analisis-ia-${today()}.json',JSON.stringify(aivList().find(x=>x.id===selAiv).d,null,1),'application/json')">⬇️ Descargar JSON</button><button class="btn sec small" onclick="aivDel('${item.id}')">🗑 Borrar análisis</button></div>`}
+  return `<div class="card"><h2 style="margin-top:0">🤖 Análisis de vídeo con IA</h2><p class="muted" style="margin-top:0">Una IA que ve vídeo (por ejemplo ChatGPT con el modelo Astra) apunta cada toque de un trozo de partido. Aquí lo ves en una pista 2D sincronizada con YouTube, con estadísticas de cada equipo.</p>
+   <ol class="aiv-steps"><li>Copia las instrucciones y pégalas en la IA junto con el vídeo o el enlace de YouTube y el minuto de inicio y fin.</li><li>Usa clips cortos (menos de 1–2 minutos): analizar vídeo con IA es caro.</li><li>Copia la respuesta entera y pégala en “Importar”.</li></ol>
+   <div class="row"><button class="btn" onclick="aivImport()">📥 Importar análisis</button><button class="btn sec" onclick="aivPrompt()">📋 Copiar instrucciones para la IA</button>${L.some(x=>x.demo)?"":`<button class="btn sec" onclick="aivDemo()">👀 Ver ejemplo (Superliga)</button>`}</div></div>
+   ${L.length?`<ul class="list card">${L.map(x=>{let n;try{n=aivNorm(x.d)}catch(e){n=null}return `<li class="click" onclick="aivOpen('${x.id}')"><div class="grow"><b>${n?esc(n.local)+" – "+esc(n.visit):"Análisis no válido"}</b><div class="muted">${n?esc(n.comp)+(n.comp?" · ":"")+n.rallies.length+" rallies":""} · ${new Date(x.at).toLocaleDateString("es-ES")}</div></div><span>›</span></li>`}).join("")}</ul>`:`<div class="card empty">Todavía no hay análisis. Prueba con el ejemplo de la Superliga.</div>`}`}
+function aivDemo(){const x={id:"ai"+Date.now().toString(36),at:Date.now(),demo:1,d:AIV_DEMO};aivList().unshift(x);save();aivOpen(x.id)}
+/* reproducción */
+function aivRally(i){const n=aivCur();if(!n)return;aivSel=i;aivSim=false;aivT=n.rallies[i].acc[0].t-1;try{aivYt&&aivYt.seekTo&&(aivYt.seekTo(aivT,true),aivYt.pauseVideo())}catch(e){}document.querySelectorAll(".aiv-rallies .chip").forEach(b=>b.classList.toggle("on",+b.dataset.i===i));aivPaint(true)}
+let aivAll=false;
+function aivYtOk(){try{return aivYt&&aivYt.getPlayerState&&aivYt.getPlayerState()!==-1&&aivYt.getDuration&&aivYt.getDuration()>0}catch(e){return false}}
+function aivPlay(){const n=aivCur();if(!n)return;aivAll=false;aivGo(n.rallies[aivSel].acc[0].t-1.5)}
+function aivPlayAll(){const n=aivCur();if(!n)return;aivAll=true;aivSel=0;aivGo(n.rallies[0].acc[0].t-1.5)}
+function aivGo(t){aivT=t;if(aivYtOk()){aivSim=false;aivYt.seekTo(t,true);aivYt.playVideo()}else{aivSim=true;aivLast=performance.now()}aivLoop()}
+function aivLoop(){if(!aivRaf)aivRaf=requestAnimationFrame(aivTick)}
+function aivTick(now){aivRaf=0;if(!document.getElementById("aivcourt")){aivStop();return}const n=aivCur();if(!n)return;
+  let playing=false;try{if(aivYt&&aivYt.getPlayerState&&aivYt.getPlayerState()===1){aivT=aivYt.getCurrentTime();playing=true;aivSim=false}}catch(e){}
+  if(aivSim){aivT+=(now-aivLast)/1000;playing=true}aivLast=now;
+  const R=n.rallies;const end=r=>r.acc[r.acc.length-1].t+1.5;
+  let i=R.findIndex(r=>aivT>=r.acc[0].t-2&&aivT<=end(r));if(i<0){const nx=R.findIndex(r=>r.acc[0].t-2>aivT);if(aivSim&&aivAll&&nx>=0){aivT=R[nx].acc[0].t-1.5;i=nx}}
+  if(i>=0&&i!==aivSel){aivSel=i;document.querySelectorAll(".aiv-rallies .chip").forEach(b=>b.classList.toggle("on",+b.dataset.i===i));aivPaint(true)}
+  if(aivSim&&aivT>end(R[aivSel])&&!(aivAll&&aivSel<R.length-1)){aivSim=false;playing=false}
+  aivPaint(false);if(playing||aivSim)aivRaf=requestAnimationFrame(aivTick);else setTimeout(()=>{if(document.getElementById("aivcourt"))aivLoop()},400)}
+function aivPos(r,t){const A=r.acc;const p=(x,y)=>x!=null&&y!=null?[AX(x),AY(y)]:null;
+  let k=A.findIndex((a,j)=>t>=a.t&&(j===A.length-1||t<A[j+1].t));if(t<A[0].t)return {k:-1,b:p(A[0].x0,A[0].y0)};
+  const a=A[k];const o=p(a.x0,a.y0)||(k>0&&p(A[k-1].x1,A[k-1].y1)),d=p(a.x1,a.y1);if(!o)return {k,b:d};if(!d)return {k,b:o};
+  const dur=k<A.length-1?Math.max(0.15,Math.min(A[k+1].t-a.t,1.4)):0.9;const u=Math.min(1,(t-a.t)/dur);const e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+  const arc=Math.sin(Math.PI*u)*(a.f==="S"||a.f==="C"||a.f==="R"||a.f==="D"?9:3);return {k,b:[o[0]+(d[0]-o[0])*e,o[1]+(d[1]-o[1])*e-arc]}}
+let aivPk=null;
+function aivPaint(full){const n=aivCur();if(!n)return;const r=n.rallies[aivSel];if(!r)return;const g=$("#aivarrows"),ol=$("#aivacts");if(!g)return;
+  if(full||g.dataset.r!==String(aivSel)){g.dataset.r=aivSel;aivPk=null;
+    g.innerHTML=r.acc.map((a,j)=>a.x0!=null&&a.y0!=null&&a.x1!=null&&a.y1!=null?`<line data-j="${j}" x1="${AX(a.x0)}" y1="${AY(a.y0)}" x2="${AX(a.x1)}" y2="${AY(a.y1)}" class="ac-arr ${a.eq} q${SQ.indexOf(a.q)}"/><circle cx="${AX(a.x1)}" cy="${AY(a.y1)}" r="1.3" class="ac-end ${a.eq}" data-j="${j}"/>`:"").join("");
+    if(ol)ol.innerHTML=r.acc.map((a,j)=>`<li data-j="${j}" onclick="aivSeek(${a.t})"><span class="aiv-tm">${Math.floor(a.t/60)}:${String(Math.floor(a.t%60)).padStart(2,"0")}</span><span class="aiv-dot ${a.eq}"></span><b>${esc(SK[a.f])}</b> <span class="pill q${SQ.indexOf(a.q)}">${esc(a.q)}</span> ${esc(aivActLabel(n,a))}<small class="muted"> ${esc(a.tipo)}</small></li>`).join("")+(r.win?`<li class="aiv-win">Punto para <b>${esc(r.win==="local"?n.local:n.visit)}</b></li>`:"")}
+  const {k,b}=aivPos(r,aivT);const ball=$("#aivball"),who=$("#aivwho");
+  if(b){ball.setAttribute("cx",b[0].toFixed(1));ball.setAttribute("cy",b[1].toFixed(1));ball.style.opacity=1}else ball.style.opacity=0;
+  if(k!==aivPk){aivPk=k;g.querySelectorAll("[data-j]").forEach(el=>el.classList.toggle("cur",+el.dataset.j===k));if(ol)ol.querySelectorAll("li[data-j]").forEach(el=>el.classList.toggle("cur",+el.dataset.j===k));
+    const a=r.acc[Math.max(0,k)];if(a&&a.x0!=null&&a.y0!=null){who.style.opacity=1;who.setAttribute("transform",`translate(${AX(a.x0)},${AY(a.y0)})`);who.setAttribute("class","ac-g "+a.eq);who.querySelector("text").textContent=a.dor!=null?a.dor:"?"}else who.style.opacity=0}}
+function aivSeek(t){aivT=t-1;if(aivYtOk()){aivYt.seekTo(aivT,true);aivYt.playVideo()}else{aivSim=true;aivAll=false;aivLast=performance.now()}aivLoop()}
+async function bindAiv(){if(tab!=="ia"||!selAiv){aivStop();return}const n=aivCur();if(!n)return;aivPaint(true);aivLoop();
+  const el=$("#aivyt");if(!el||!n.vid)return;try{aivYt&&aivYt.destroy&&aivYt.destroy()}catch(e){}aivYt=null;
+  try{await ytApi();if(!document.getElementById("aivyt"))return;aivYt=new YT.Player("aivyt",{videoId:n.vid,playerVars:{rel:0,playsinline:1,modestbranding:1,start:Math.max(0,Math.floor(aivT))},events:{onStateChange:()=>aivLoop()}})}catch(e){}}
+function vIa(){return vAiv()}
 /* ---------- v31: trayectoria, perfil externo y exjugadores del club ---------- */
 function safeUrl(u){u=String(u||"").trim();if(!u)return "";if(!/^https?:\/\//i.test(u))u="https://"+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:""}catch(e){return ""}}
 function linkName(u){try{const h=new URL(u).hostname.replace(/^www\./,"");return /volleybox/.test(h)?"Volleybox":/instagram/.test(h)?"Instagram":/rfevb/.test(h)?"RFEVB":/fcanvb|leverade/.test(h)?"Federación":h}catch(e){return "Perfil"}}
