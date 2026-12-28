@@ -1,5 +1,5 @@
 /**
- * CV Yejarafe · Conexión entre la app y esta hoja de Google. (versión 6)
+ * CV Yejarafe · Conexión entre la app y esta hoja de Google. (versión 7)
  *
  * Cómo instalarlo (una sola vez, 3 minutos):
  *  1. En la hoja: menú Extensiones › Apps Script.
@@ -80,7 +80,7 @@ function doPost(e) {
       }
       s.rsvp = s.rsvp || {}; s.rsvpT = s.rsvpT || {};
       s.rsvp[body.pid] = body.v; s.rsvpT[body.pid] = Date.now();
-      db.updatedAt = Date.now();
+      db.updatedAt = Math.max(Date.now(), (db.updatedAt || 0) + 1);
       writeDb(db);
       return json({ ok: true });
     }
@@ -95,7 +95,7 @@ function doPost(e) {
       }
       s.well = s.well || {};
       s.well[body.pid] = { rpe: v.rpe, fat: v.fat, sleep: v.sleep, pain: v.pain, note: String(v.note || '').slice(0, 200), t: Date.now() };
-      db.updatedAt = Date.now();
+      db.updatedAt = Math.max(Date.now(), (db.updatedAt || 0) + 1);
       writeDb(db);
       return json({ ok: true });
     }
@@ -199,8 +199,10 @@ function writeDb(db) {
   const txt = JSON.stringify(db);
   const rows = [];
   for (let i = 0; i < txt.length; i += CHUNK) rows.push(['~' + txt.substr(i, CHUNK)]); // el ~ evita que Sheets interprete el texto
-  sh.clear();
+  // Primero se escribe y después se borra lo que sobra: si Google corta a medias, no se queda la pestaña vacía.
+  const old = sh.getLastRow();
   sh.getRange(1, 1, rows.length, 1).setNumberFormat('@').setValues(rows);
+  if (old > rows.length) sh.getRange(rows.length + 1, 1, old - rows.length, 1).clearContent();
   if (!sh.isSheetHidden()) sh.hideSheet();
 }
 
@@ -221,8 +223,11 @@ function writeViews(db) {
   putT('Plantilla', [['Dorsal', 'Nombre', 'Posición', 'Teléfono', 'Nacimiento', 'Edad', 'Altura (cm)', 'Peso (kg)', 'Alcance ataque', 'Alcance bloqueo', 'Mano', '% asistencia']]
     .concat(players.map(p => [p.number, p.name, p.pos, p.phone || '', p.birth || '', age(p.birth), p.height || '', p.weight || '', p.spike || '', p.block || '', p.hand || '', pct(p.id)])));
 
-  putT('Asistencia', [['Dorsal', 'Nombre'].concat(sessions.map(s => s.date + ' ' + s.type + (s.title ? ' ' + s.title : '')))]
-    .concat(players.map(p => [p.number, p.name].concat(sessions.map(s => ATT[s.att[p.id]] || '')))));
+  // Los entrenos futuros aún no tienen asistencia: no llenan la pestaña de columnas vacías.
+  const hoy = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
+  const pasadas = sessions.filter(s => s.date <= hoy || Object.keys(s.att || {}).length);
+  putT('Asistencia', [['Dorsal', 'Nombre'].concat(pasadas.map(s => s.date + ' ' + s.type + (s.title ? ' ' + s.title : '')))]
+    .concat(players.map(p => [p.number, p.name].concat(pasadas.map(s => ATT[s.att[p.id]] || '')))));
 
   const ms = sessions.filter(s => s.type === 'partido');
   const avg = a => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length * 10) / 10 : '';
