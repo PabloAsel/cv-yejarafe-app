@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CV Yejarafe</title>
 <meta name="theme-color" content="#0a0a0a">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800;1,900&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -16,6 +14,9 @@
 <meta name="apple-mobile-web-app-title" content="Yejarafe">
 <meta name="format-detection" content="telephone=no">
 <style>
+@font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:700;font-display:swap;src:url(fonts/barlow-700i.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-display:swap;src:url(fonts/barlow-800i.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:900;font-display:swap;src:url(fonts/barlow-900i.woff2) format("woff2")}
 :root{
   --bg:#f5f6f8;--card:#fff;--text:#16181d;--muted:#667085;--line:#e3e6ea;
   --brand:#1f6feb;--brand-ink:#fff;--ok:#16a34a;--bad:#dc2626;--warn:#d97706;--info:#7c3aed;
@@ -408,6 +409,29 @@ body.simple .advh{display:none!important}body.simple #tabs button[data-t=ex]{dis
 .aiv-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 2px;vertical-align:middle;border:1px solid var(--line)}.aiv-dot.local{background:#d11a2a}.aiv-dot.visitante{background:#333}
 .aiv-acts{list-style:none;padding:0;margin:10px 0 0;font-size:.85rem}.aiv-acts li{padding:6px 8px;border-radius:8px;cursor:pointer;border-bottom:1px solid var(--line)}.aiv-acts li.cur{background:color-mix(in srgb,var(--brand) 18%,transparent)}.aiv-tm{font-variant-numeric:tabular-nums;color:var(--muted);margin-right:4px;font-size:.78rem}.aiv-acts .pill{border-color:var(--q)}.aiv-win{cursor:default!important;font-weight:600}
 .aiv-teams{display:grid;gap:14px}@media(min-width:760px){.aiv-teams{grid-template-columns:1fr 1fr}}.aiv-team h3{margin:0 0 4px;padding-left:8px;border-left:4px solid #d11a2a}.aiv-team.visitante h3{border-color:#333}.aq{font-weight:700;color:var(--q);font-size:.75rem}.aiv-steps{margin:4px 0 12px;padding-left:20px;font-size:.88rem}.aiv-steps li{margin:3px 0}
+.todo-r{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.todo-r:first-of-type{border-top:0;padding-top:0}.todo-r>span{font-size:1.3rem}.todo-r .muted{overflow:hidden;text-overflow:ellipsis}
+.re-list li{display:block;padding:12px 0}.re-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}.re-top input{width:68px;text-align:center;font-weight:800;padding:8px}.re-pos{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.re-pos button{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font:inherit;font-weight:700;font-size:.88rem;cursor:pointer}.re-pos button.on{background:var(--pc);border-color:var(--pc);color:#fff}.re-msg{font-weight:700;margin:0;position:sticky;top:64px;background:var(--card);padding:8px 0;z-index:2}
+.rep{margin-top:10px;background:var(--bg);border-radius:12px;padding:12px}.rep summary{font-weight:700}.rep input{background:var(--card)}.rep-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}.rep-days button{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font:inherit;font-weight:800;cursor:pointer;padding:0}.rep-days button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.morelist>summary{color:var(--brand);font-weight:700;padding:12px 0 4px;min-height:44px}.col{display:grid;gap:8px}.checkl{display:flex;gap:10px;align-items:center;color:var(--text);font-size:.95rem;margin-top:12px}.checkl input{width:22px;height:22px;flex:none}
+.flow{display:block;width:100%;height:auto}.flowrow{padding:12px 0;border-top:1px solid var(--line)}.flowrow .flow{margin:8px 0}
+.mmbtn{width:100%;margin-bottom:12px;padding:14px;font-size:1.05rem}
+#newver{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;z-index:80;background:#0a0a0a;color:#fff;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}#newver b{flex:1}
+body.mmode #newver{display:none}body.mmode{background:#0b0909;overflow:hidden}body.mmode>header,body.mmode>nav.tabs{display:none}body.mmode main{max-width:none;margin:0;padding:0}
+.mm{--ok:#22c55e;--bad:#f0554a;height:100dvh;display:flex;flex-direction:column;gap:8px;color:#fff;max-width:640px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
+.mm button{font:inherit;color:#fff;border:0;cursor:pointer}.mm button:disabled{opacity:.35}.mm button:active:not(:disabled){filter:brightness(1.25)}.mm button:focus-visible{outline:3px solid #ffd60a;outline-offset:1px}
+.mm-top{display:flex;justify-content:space-between;align-items:center;gap:6px}.mm-top>button{background:#241e1e;border-radius:12px;min-height:44px;padding:0 12px;font-weight:700;font-size:.86rem;white-space:nowrap}
+.mm-sets{display:flex;gap:4px}.mm-sets button{width:32px;height:44px;border-radius:10px;background:none;font-weight:800;color:#a99f9e;padding:0}.mm-sets .on{background:#fff!important;color:#0a0a0a!important}.mm-sets .w{color:var(--ok)}.mm-sets .l{color:var(--bad)}
+.mm-score{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mm-score button{border-radius:20px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;min-width:0}.mm-score .us{background:#b12c24}.mm-score .them{background:#2a2424}.mm-score small{font-weight:700;font-size:.82rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mm-score b{font-family:var(--disp);font-style:italic;font-weight:900;font-size:clamp(4rem,15dvh,8rem);line-height:.92}.mm-score span{font-size:.82rem}
+.mm-flow{height:50px;display:flex;align-items:center}.mm-flow p{margin:0 auto;color:#c9c2c1;font-size:.88rem;text-align:center}.mm-flow .flow{height:46px}
+.mm-al{min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#3a2422;border-radius:14px;padding:4px 6px 4px 14px}.mm-al.win{background:#14532d}.mm-al.warn{background:#7a4a05}.mm-al button{background:#fff;color:#0a0a0a;border-radius:10px;min-height:42px;padding:0 14px;font-weight:800;white-space:nowrap}
+.mm-mid{flex:1;min-height:0;display:flex;gap:8px;overflow:auto}.mm-court{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:relative;min-height:min-content}.mm-court.rot{grid-template-rows:6px 1fr 1fr;background:#b8642f;border-radius:16px;padding:8px}.mm-net{grid-column:1/-1;border-radius:3px;background:repeating-linear-gradient(90deg,#111 0 6px,#fff 6px 9px)}.mm-court.all{grid-template-columns:repeat(4,1fr)}
+.mm-p{position:relative;border-radius:14px;background:#241e1e;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px;min-width:0;border-bottom:4px solid var(--pc)!important}.mm-court.rot .mm-p{background:rgba(20,10,6,.62)}.mm-p b{font-family:var(--disp);font-style:italic;font-weight:800;font-size:1.9rem;line-height:1}.mm-p span{font-size:.8rem;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mm-p i{position:absolute;top:4px;left:8px;font-style:normal;font-size:.72rem;opacity:.85}.mm-p em{position:absolute;top:4px;right:5px;font-style:normal;font-weight:800;font-size:.74rem;background:var(--ok);color:#06210f;border-radius:99px;min-width:20px;padding:1px 5px;text-align:center}.mm-p.srv{box-shadow:inset 0 0 0 3px #ffd60a}.mm .mm-p.on{background:#fff;color:#0a0a0a}
+.mm-lib{width:72px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;text-align:center}.mm-lib small{color:#c9c2c1}
+.mm-bot{min-height:104px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}.mm-who{display:flex;justify-content:space-between;align-items:center;font-weight:800}.mm-who button{background:none;min-height:34px;padding:0 8px;text-decoration:underline;font-weight:600;font-size:.88rem}.mm-acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.mm-acts button{border-radius:14px;min-height:62px;font-weight:800;font-size:.95rem;padding:4px 2px;background:#241e1e}.mm-acts .a{background:#15803d}.mm-acts .e{background:#b91c1c}.mm-acts.sec button{font-size:.8rem;line-height:1.15}.mm-acts small{display:block;font-weight:500;color:#c9c2c1;margin-top:2px}
+@media (max-width:385px){.mm-top>button{padding:0 9px;font-size:.8rem}.mm-sets{gap:1px}.mm-sets button{width:28px}}
+body.mmode .toast{bottom:auto;top:calc(62px + env(safe-area-inset-top))}body.mmode #totimer{bottom:auto;top:calc(62px + env(safe-area-inset-top));border:1px solid #555}
+@media (min-width:1000px){body.mmode{padding-left:0!important}}
+@media (orientation:landscape) and (max-height:560px){.mm{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto 1fr auto auto;column-gap:12px}.mm-top{grid-column:1}.mm-score{grid-column:1}.mm-flow,.mm-al{grid-column:1}.mm-mid{grid-column:2;grid-row:1/4}.mm-bot{grid-column:1/-1;min-height:0}.mm-score b{font-size:clamp(3rem,24dvh,6rem)}.mm-acts button{min-height:48px}}
 </style>
 </head>
 <body>
@@ -439,13 +463,15 @@ function simpleCard(){return simple?`<div class="card smcard"><b>🧩 Modo senci
 const MORE=["videos","stats","notes","money","settings","leagues","board","ia"];
 let rotTab="sys";
 const POSC={Colocador:"#f59e0b",Opuesto:"#dc2626",Receptor:"#1f6feb",Central:"#16a34a","Líbero":"#7c3aed",Otro:"#64748b"};
+const POSNM={Colocador:"Colocadores",Opuesto:"Opuestos",Receptor:"Receptores",Central:"Centrales","Líbero":"Líberos",Otro:"Otros"};
 const POSN={Colocador:"Colocadoras",Opuesto:"Opuestas",Receptor:"Receptoras",Central:"Centrales","Líbero":"Líberos",Otro:"Otras"};
+const posn=()=>masc()?POSNM:POSN;
 const pc=pos=>POSC[pos]||POSC.Otro;
 const posTag=pos=>`<span class="ptag" style="--pc:${pc(pos)}">${esc(pos||"Otro")}</span>`;
 function age(b){if(!b)return null;const d=new Date(b+"T12:00"),n=new Date();let a=n.getFullYear()-d.getFullYear();if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))a--;return isNaN(a)?null:a}
 const physLine=p=>[age(p.birth)!=null?age(p.birth)+" años":"",p.height?p.height+" cm":"",p.weight?p.weight+" kg":""].filter(Boolean).join(" · ");
 const mean=a=>{a=a.map(Number).filter(x=>x>0);return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null};
-let tab="home",selSession=null,selSlot=null,selPlayer=null,vfilter="",exfilter="",notesQ="",statMode="pts";
+let mm=null,rosterEdit=false,tab="home",selSession=null,selSlot=null,selPlayer=null,vfilter="",exfilter="",notesQ="",statMode="pts";
 
 /* ---------- datos ---------- */
 function blank(){return {team:"CV Yejarafe",players:[],sessions:[],videos:[],exercises:[],notes:[],fees:[],money:[],tests:[],leagues:[],plays:[],systems:[],lineups:[],lineup:{slots:[null,null,null,null,null,null],libero:null,rot:1},updatedAt:0}}
@@ -505,7 +531,7 @@ function teamOverview(){const t=curTeam();const TL=teamLeague();const n=db.playe
   let k="";if(TL){const st=standings(TL.L);const i=st.findIndex(r=>r.t.id===TL.t.id);const r=st[i];if(r)k=`<div class="ovstat" onclick="go('leagues');selLeague='${TL.L.id}';render()"><b>${i+1}º</b><small>de ${st.length}</small></div><div class="ovstat"><b>${r.pts}</b><small>puntos</small></div><div class="ovstat"><b>${r.pg}-${r.pp}</b><small>G-P</small></div>`}
   return `<div class="card overview"><button class="ovhead" onclick="openTeams()" aria-label="Cambiar de equipo">${TL?crest(TL.t,48):`<img src="crest.png" width="48" height="48" alt="">`}<span class="grow"><span class="ovcat">${esc(t.cat||"Equipo")}${t.gen?" · "+esc(t.gen):""}${t.sub?" · "+esc(t.sub):""}</span><span class="ovname">${esc(TL?clubCase(TL.t.name):teamName(t))}</span><span class="ovsub">${TL?esc(TL.L.name.replace(/^Liga\s+/i,"")):"Sin liga asignada"}</span>${formStrip(TL)}</span><span class="ovchg">Cambiar ▾</span></button>
    <div class="ovstats">${k}<div class="ovstat" onclick="go('roster')"><b>${n}</b><small>${who}</small></div><div class="ovstat" onclick="go('cal')"><b>${db.sessions.length?teamAtt()+"%":"–"}</b><small>asistencia</small></div><div class="ovstat ${pend?"warn":""}" onclick="go('money')"><b>${pend}</b><small>cuotas pend.</small></div></div>
-   ${TL||!t.cat&&root.teams.length===1?"":`<p class="muted" style="margin-bottom:0">Toca “Cambiar” y el lápiz de este equipo para elegir su equipo de la federación: así verás aquí su liga y sus rivales.</p>`}</div>`}
+   ${TL||!t.cat&&root.teams.length===1?"":`<p class="muted" style="margin:12px 16px 14px">Toca “Cambiar” y el lápiz de este equipo para elegir su equipo de la federación: así verás aquí su liga y sus rivales.</p>`}</div>`}
 function rivalsCard(){const TL=teamLeague();if(!TL)return "";const {L,t}=TL;const st=standings(L);if(st.length<2)return "";
   const nx=L.matches.filter(m=>(m.home===t.id||m.away===t.id)&&!setsOf(m)&&!m.postponed&&m.date>=today()).sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||"")))[0];const nid=nx?(nx.home===t.id?nx.away:nx.home):null;
   const h2h=id=>{const ms=L.matches.filter(m=>setsOf(m)&&((m.home===t.id&&m.away===id)||(m.away===t.id&&m.home===id)));return ms.map(m=>{const r=setsOf(m);const mine=m.home===t.id?r.h:r.a,th=m.home===t.id?r.a:r.h;return `<span class="pill ${mine>th?"ok":"bad"}">${mine}-${th}</span>`}).join(" ")};
@@ -514,7 +540,7 @@ function rivalsCard(){const TL=teamLeague();if(!TL)return "";const {L,t}=TL;cons
    <p class="muted" style="margin-bottom:0">Toca un rival para ver su plantilla y sus partidos. “Duelos” son vuestros resultados contra ese rival esta temporada.</p></div>`}
 function teamName(t,short){if(!t)return "";const g=short?({Femenino:"fem.",Masculino:"masc.",Mixto:"mixto"}[t.gen]||""):(t.gen||"").toLowerCase();return t.name||[t.cat,g,t.sub].filter(Boolean).join(" ")||"Equipo principal"}
 function teamCount(t,k){return (raw()[k]||[]).filter(x=>tmOf(x)===t.id).length}
-function switchTeam(id){if(id===curT)return;flush();curT=id;VW={};try{localStorage.setItem(TKEY,id)}catch(e){}selSession=null;selPlayer=null;selSlot=null;const d=$("#dlg");if(d.open){d.onclose=null;d.close()}go("home");toast("Equipo: "+teamName(curTeam()))}
+function switchTeam(id){if(id===curT)return;flush();curT=id;VW={};try{localStorage.setItem(TKEY,id)}catch(e){}mm=null;rosterEdit=false;selSession=null;selPlayer=null;selSlot=null;const d=$("#dlg");if(d.open){d.onclose=null;d.close()}go("home");toast("Equipo: "+teamName(curTeam()))}
 function openTeams(){const d=$("#dlg");const T=raw().teams;const groups={};T.forEach(t=>{(groups[t.cat||"Sin categoría"]=groups[t.cat||"Sin categoría"]||[]).push(t)});
   const order=Object.keys(groups).sort((a,b)=>{const i=CATS.indexOf(a),j=CATS.indexOf(b);return (i<0?99:i)-(j<0?99:j)||a.localeCompare(b)});
   d.innerHTML=`<div class="teamsheet"><h3>👥 Equipos del club</h3><p class="muted" style="margin-top:0">Cada equipo tiene su plantilla, calendario, estadísticas, cuotas y notas. Ligas, ejercicios y pizarra son comunes.</p>
@@ -537,7 +563,7 @@ function teamSave(e,id){e.preventDefault();const f=e.target;const cat=f.cat.valu
   if(id){Object.assign(root.teams.find(t=>t.id===id),v,{name:""});save();render();openTeams()}
   else{const t={id:"t"+uid(),...v};root.teams.push(t);save();switchTeam(t.id)}}
 function teamDel(id){const t=root.teams.find(x=>x.id===id);const n=teamCount(t,"players"),m=teamCount(t,"sessions");
-  if(!confirm(`¿Eliminar “${teamName(t)}”?`+(n||m?` Se borran también sus ${n} jugadoras y ${m} sesiones.`:"")))return;if((n||m)&&!confirm("Último aviso: no se puede deshacer. ¿Eliminar?"))return;
+  if(!confirm(`¿Eliminar “${teamName(t)}”?`+(n||m?` Se borran también sus ${n} fichas de plantilla y ${m} sesiones.`:"")))return;if((n||m)&&!confirm("Último aviso: no se puede deshacer. ¿Eliminar?"))return;
   flush();if(id===curT){curT=root.teams.find(x=>x.id!==id).id;try{localStorage.setItem(TKEY,curT)}catch(e){}}
   SCOPED.forEach(k=>root[k]=(root[k]||[]).filter(x=>tmOf(x)!==id));root.teams=root.teams.filter(x=>x.id!==id);VW={};save();go("home");openTeams()}
 function teamsCard(){const T=root.teams;return `<div class="card"><h2>👥 Equipos</h2><p class="muted" style="margin-top:0">Estás viendo: <b>${esc(teamName(curTeam()))}</b> · ${T.length} equipo${T.length>1?"s":""} en el club. También puedes cambiar tocando el nombre arriba del todo.</p><button class="btn" onclick="openTeams()">Cambiar o añadir equipos</button></div>`}
@@ -545,8 +571,9 @@ function teamsCard(){const T=root.teams;return `<div class="card"><h2>👥 Equip
 let sync=(()=>{try{return Object.assign({url:"",base:0,dirty:false},JSON.parse(localStorage.getItem(SKEY)||"{}"))}catch(e){return {url:"",base:0,dirty:false}}})();
 function saveSyncState(){try{localStorage.setItem(SKEY,JSON.stringify(sync))}catch(e){}}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast("No se pudo guardar en este navegador")}}
-function save(){db.updatedAt=Date.now();persist();if(sync.ro){roWarn();return}if(sync.url){sync.dirty=true;saveSyncState();schedulePush()}}
+function save(){db.updatedAt=Math.max(Date.now(),(root.updatedAt||0)+1,(sync.base||0)+1);persist();if(sync.ro){roWarn();return}if(sync.url){sync.dirty=true;saveSyncState();schedulePush()}}
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+const masc=()=>curTeam().gen==="Masculino",plu=()=>masc()?"jugadores":"jugadoras",sing=()=>masc()?"jugador":"jugadora",gg=(m,f)=>masc()?m:f;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const player=id=>db.players.find(p=>p.id===id);
@@ -561,12 +588,26 @@ const present=(s,pid)=>s.att[pid]==="P"||s.att[pid]==="T";
 const evs=s=>(s.ev=s.ev||[]);
 function keepScroll(f){const y=scrollY;const open=[...document.querySelectorAll("#app details")].map(d=>d.open);f();render();document.querySelectorAll("#app details").forEach((d,i)=>{if(open[i]!==undefined)d.open=open[i]});scrollTo(0,y)}
 
-function go(t){if(tab==="ia"&&t!=="ia"){aivStop();selAiv=null}if(t==="board"){t="rot";rotTab="board"}if(t==="ex"&&tab==="ex")selExercise=null;tab=t;selAlum=null;if(vrec)stopVidRec(true);selSession=null;selSlot=null;selPlayer=null;selLeague=null;selTeam=null;render();scrollTo(0,0);const A=$("#app");A.classList.remove("enter");void A.offsetWidth;if(tab!=="rot")A.classList.add("enter")}
+function go(t){if(tab==="ia"&&t!=="ia"){aivStop();selAiv=null}if(t==="board"){t="rot";rotTab="board"}if(t==="ex"&&tab==="ex")selExercise=null;tab=t;selAlum=null;if(vrec)stopVidRec(true);selSession=null;selSlot=null;selPlayer=null;selLeague=null;selTeam=null;mm=null;rosterEdit=false;render();scrollTo(0,0);const A=$("#app");A.classList.remove("enter");void A.offsetWidth;if(tab!=="rot")A.classList.add("enter")}
+/* ---------- BOTÓN ATRÁS ---------- */
+const NAV={tab:[()=>tab,v=>tab=v],s:[()=>selSession,v=>selSession=v],p:[()=>selPlayer,v=>selPlayer=v],mm:[()=>mm,v=>mm=v],re:[()=>rosterEdit,v=>rosterEdit=v],l:[()=>selLeague,v=>selLeague=v],t:[()=>selTeam,v=>selTeam=v],r:[()=>rotTab,v=>rotTab=v],e:[()=>selExercise,v=>selExercise=v],a:[()=>selAlum,v=>selAlum=v],ai:[()=>selAiv,v=>{if(v!==selAiv)aivStop();selAiv=v}]};
+let navWait=false;const navY={};history.scrollRestoration="manual";
+const navKey=()=>JSON.stringify(Object.fromEntries(Object.entries(NAV).map(([k,f])=>[k,f[0]()])));
+function navSync(){if(navWait)return;const k=navKey(),h=history.state;
+  if(!h||!h.k){history.replaceState({k,prev:null},"");return}if(h.k===k)return;
+  if(h.prev===k){navWait=true;history.back();return}// "‹ Volver" dentro de la app equivale al botón atrás
+  history.pushState({k,prev:h.k},"")}
+addEventListener("popstate",e=>{const h=e.state;if(navWait){navWait=false;navSync();return}if(!h||!h.k)return;
+  const d=$("#dlg");if(d.open){d.close("cancel");history.pushState({k:navKey(),prev:h.k},"");return}
+  if($("#planrun")){closeRun();history.pushState({k:navKey(),prev:h.k},"");return}
+  if(vrec)stopVidRec(true);selSlot=null;const v=JSON.parse(h.k);Object.entries(NAV).forEach(([k,f])=>f[1](v[k]));render();scrollTo(0,navY[h.k]||0)});
+addEventListener("scroll",()=>{const h=history.state;if(h&&h.k&&h.k===navKey())navY[h.k]=scrollY},{passive:true});
+$("#dlg").addEventListener("cancel",()=>{$("#dlg").returnValue="cancel"});
 function render(){
   if(autoSplit()){save();setTimeout(()=>toast("He separado la plantilla en "+root.teams.length+" equipos. Toca el nombre de arriba para cambiar."),400)}
   const myT=(db.leagues||[]).map(L=>L.teams.find(t=>t.mine)).find(t=>t&&t.logo);const TT={home:"Inicio",cal:"Calendario",roster:"Plantilla",stats:"Estadísticas",more:"Más",videos:"Vídeos",rot:"Táctica",ex:"Ejercicios",leagues:"Ligas",board:"Pizarra táctica",notes:"Notas",money:"Cuotas y gastos",settings:"Ajustes",guide:"Guía",alumni:"Exjugadores",ia:"Análisis con IA"};
   $("#teamTitle").innerHTML=`<img src="crest.png" alt="">`+`<span>${esc(db.team||"Mi equipo")}<small><b class="tsel">${esc(teamName(curTeam(),true))} ▾</b> · ${TT[tab]||""}</small></span>`;$("#teamTitle").onclick=openTeams;
-  $("#app").classList.toggle("dash",tab==="home");document.body.classList.toggle("simple",simple);
+  $("#app").classList.toggle("dash",tab==="home");document.body.classList.toggle("simple",simple);document.body.classList.toggle("mmode",!!(mm&&tab==="cal"&&selSession&&sess(selSession)));
   const navTab=MORE.includes(tab)?"more":tab;
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===navTab));
   const V={home:vHome,cal:vCal,roster:vRoster,stats:vStats,more:vMore,videos:vVideos,rot:vRot,ex:vEx,leagues:vLeagues,board:vBoard,notes:vNotes,money:vMoney,settings:vSettings,guide:vGuide,alumni:vAlumni,ia:vIa};
@@ -574,7 +615,7 @@ function render(){
   if(MORE.includes(tab)&&!(tab==="leagues"&&selLeague))h=`<div class="row" style="margin-bottom:10px"><button class="btn sec small" onclick="go('more')">‹ Más</button></div>`+h;
   $("#app").innerHTML=h;
   document.body.classList.toggle("bfull",boardFull&&tab==="rot"&&rotTab==="board");if(tab==="rot"&&rotTab==="board")bindBoard();bindMap();if(tab==="rot"&&rotTab==="sys")bindSystems();bindAiv();
-  syncDot();
+  syncDot();mmWake();navSync();
 }
 document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(b.dataset.t)});
 
@@ -585,9 +626,9 @@ function vHome(){
   const lastM=db.sessions.filter(s=>s.type==="partido"&&s.date<=today()&&evs(s).length).sort((a,b)=>b.date.localeCompare(a.date))[0];
   const pend=db.fees.reduce((n,f)=>n+db.players.filter(p=>!f.paid?.[p.id]).length,0);
   if(!db.players.length&&root.teams.length>1)return teamOverview()+rivalsCard()+`<div class="card"><h2>${esc(teamName(curTeam()))}</h2><p>Este equipo aún no tiene plantilla.</p><div class="row"><button class="btn" onclick="go('roster')">Ir a Plantilla</button><button class="btn sec" onclick="openTeams()">Cambiar de equipo</button></div></div>`;
-  if(!db.players.length)return `<div class="card"><h2>¡Bienvenido! 👋</h2><p>Empieza en 3 pasos:</p><ol><li>Añade a las jugadoras en <b>Plantilla</b> (puedes pegar la lista entera).</li><li>Crea el próximo entreno o partido en <b>Calendario</b>.</li><li>Envía la convocatoria por WhatsApp y pasa lista.</li></ol><div class="row"><button class="btn" onclick="go('roster')">Ir a Plantilla</button><button class="btn sec" onclick="loadDemo()">🎲 Probar con un equipo de ejemplo</button></div></div>`+(sync.url?"":recoverCard());
+  if(!db.players.length)return `<div class="card"><h2>¡Bienvenido! 👋</h2><p>Empieza en 3 pasos:</p><ol><li>Añade a tu equipo en <b>Plantilla</b> (puedes pegar la lista entera).</li><li>Crea el próximo entreno o partido en <b>Calendario</b>.</li><li>Envía la convocatoria por WhatsApp y pasa lista.</li></ol><div class="row"><button class="btn" onclick="go('roster')">Ir a Plantilla</button><button class="btn sec" onclick="loadDemo()">🎲 Probar con un equipo de ejemplo</button></div></div>`+(sync.url?"":recoverCard());
   let h=(!sync.url&&(db.players.some(p=>p.demo)||!root.teams.some(t=>t.fed)))?recoverCard():"";h+=db.players.some(p=>p.demo)?`<div class="card" style="border-color:var(--warn)"><div class="row"><div class="grow"><b>🎲 Estás viendo un equipo de ejemplo</b><div class="muted">Pruébalo todo. Cuando metas a tu equipo real, quítalo.</div></div><button class="btn danger small" onclick="clearDemo()">Quitar ejemplo</button></div></div>`:"";
-  h+=backupNudge();h+=teamOverview();
+  h+=backupNudge();h+=teamOverview()+todoCard();
   if(next){const r=rsvpCount(next);h+=`<div class="card click hero" onclick="tab='cal';openSession('${next.id}')"><div class="muted">${next.type==="partido"?"Próximo partido":"Próximo"}</div>${next.type==="partido"?`<div class="matchday">Match <span>day</span></div>`:""}<h2 style="margin:4px 0">${sessLabel(next)}</h2>${next.title?`<div>${esc(next.title)}</div>`:""}${next.place?`<div class="muted">📍 ${esc(next.place)}</div>`:""}
     <div class="row" style="margin-top:8px"><span class="pill ok">Van ${r.si}</span><span class="pill bad">No ${r.no}</span><span class="pill warn">Duda ${r.duda}</span><span class="pill">Sin responder ${r.none}</span></div></div>`}
   else h+=`<div class="card"><h2>Sin eventos próximos</h2><button class="btn" onclick="go('cal')">＋ Crear entreno o partido</button></div>`;
@@ -609,18 +650,18 @@ function vHome(){
 }
 const recoverCard=()=>`<div class="card" style="border-color:var(--brand)"><h3 style="margin-top:0">🔌 ¿No ves tus equipos del club?</h3><p class="muted" style="margin:0 0 8px">Este móvil no está conectado a la hoja del club, por eso no salen el sénior masculino, el femenino ni el resto. Pega aquí el <b>enlace para entrenadores</b> (empieza por https://pabloasel.github.io/… y lleva <code>sync=</code> y <code>k=</code>) y se cargan todos.</p><div class="row"><input id="rlink" class="grow" type="url" placeholder="Pega aquí el enlace"><button class="btn" onclick="joinLink($('#rlink').value)">Conectar</button></div></div>`;
 function joinLink(v){v=(v||"").trim();let url=v;try{const U=new URL(v);const sp=U.searchParams;if(sp.get("sync")){url=sp.get("sync");if(sp.get("k")){sync.k=sp.get("k");saveSyncState()}}}catch(e){}connect(url)}
-const syncHint=()=>`<div class="card"><h3>💡 Comparte los datos con otros entrenadores</h3><p class="muted" style="margin:0 0 8px">Conecta la app a la hoja de Google del equipo para que todos veáis lo mismo y las jugadoras puedan confirmar asistencia.</p><button class="btn sec small" onclick="go('settings')">Configurar</button></div>`;
+const syncHint=()=>`<div class="card"><h3>💡 Comparte los datos con otros entrenadores</h3><p class="muted" style="margin:0 0 8px">Conecta la app a la hoja de Google del equipo para que todos veáis lo mismo y el equipo pueda confirmar asistencia.</p><button class="btn sec small" onclick="go('settings')">Configurar</button></div>`;
 function teamAtt(){let n=0,ok=0;db.sessions.forEach(s=>Object.values(s.att).forEach(v=>{n++;if(v==="P"||v==="T")ok++}));return n?Math.round(ok*100/n):0}
 
 /* ---------- MÁS ---------- */
 const GUIDE=[
  ["🚀","Primeros pasos","home",["Arriba, junto al nombre del club, toca el nombre del equipo para elegir con cuál trabajas (sénior masculino, femenino, juvenil…). Cada equipo tiene su plantilla, calendario, estadísticas, cuotas y notas.","Si ves el aviso “Estás viendo un equipo de ejemplo”, pulsa “Quitar ejemplo” cuando ya no lo necesites.","La app empieza en modo sencillo, con lo que se usa en pista. Para ver cuotas, vídeos, notas, ejercicios, fuerza y pruebas físicas, ve a Más y pulsa “Mostrar funciones avanzadas”.","Mete la plantilla en Plantilla, crea el primer entreno en Calendario y conecta la hoja de Google en Más › Datos y Google para no perder nada y compartirlo con otros entrenadores."]],
  ["👥","Equipos del club","home",["Toca el nombre del equipo en la cabecera para cambiar de equipo o añadir uno nuevo con su categoría, género y letra (A, B, C…).","Con el lápiz de cada equipo eliges su equipo de la federación: así el inicio muestra su liga, su clasificación y sus rivales.","Ligas, ejercicios y pizarra son comunes a todo el club."]],
- ["📋","Plantilla y fichas","roster",["En Plantilla abre “Añadir jugadores”: puedes escribirlos uno a uno o pegar la lista entera.","Si tu equipo está en la federación, usa “Importar” para traer los nombres de la plantilla oficial.","Toca un jugador para abrir su ficha: datos físicos, asistencia, estadísticas, lesiones, objetivos personales e informe para compartir.","Con “Informe en PDF” sacas el informe de temporada de ese jugador, con tu comentario, para imprimirlo o enviarlo a la familia."]],
- ["📅","Entrenos, partidos y convocatoria","cal",["En Calendario crea un entreno o un partido con fecha, hora y lugar.","Abre la sesión y envía la convocatoria por WhatsApp: cada jugador confirma desde su móvil con un enlace, sin instalar nada.","El día de la sesión usa “Pasar lista” para marcar presente, ausente, tarde o justificado.","Con “Mensaje de la semana” mandas al grupo todos los eventos de los próximos 7 días de una vez."]],
+ ["📋","Plantilla y fichas","roster",["En Plantilla abre “Añadir jugadores”: puedes escribirlos uno a uno o pegar la lista entera.","Si tu equipo está en la federación, usa “Importar” para traer los nombres de la plantilla oficial.","Con “Dorsales y posiciones” rellenas los de todo el equipo en una sola pantalla.","Toca un jugador para abrir su ficha: datos físicos, asistencia, estadísticas, lesiones, objetivos personales e informe para compartir.","Con “Informe en PDF” sacas el informe de temporada de ese jugador, con tu comentario, para imprimirlo o enviarlo a la familia."]],
+ ["📅","Entrenos, partidos y convocatoria","cal",["En Calendario crea un entreno o un partido con fecha, hora y lugar.","Si entrenáis siempre los mismos días, abre “Repetir todas las semanas”, toca los días y crea de una vez todos los entrenos hasta final de temporada.","Abre la sesión y envía la convocatoria por WhatsApp: cada jugador confirma desde su móvil con un enlace, sin instalar nada.","El día de la sesión usa “Pasar lista” para marcar presente, ausente, tarde o justificado.","Con “Mensaje de la semana” mandas al grupo todos los eventos de los próximos 7 días de una vez."]],
  ["🔗","Agenda para jugadores y familias","cal",["En Calendario, dentro de “Mensaje de la semana”, pulsa “Compartir” en “Agenda para jugadores y familias”.","Es un enlace fijo por equipo: próximos entrenos y partidos, cómo llegar, confirmar asistencia, resultados y clasificación.","Desde la agenda, cada familia puede suscribirse al calendario del equipo para que los entrenos y partidos aparezcan solos en su móvil con recordatorio.","No muestra nombres ni datos de jugadores. Necesita la hoja de Google conectada."]],
- ["🏐","El día del partido","cal",["Abre el partido en Calendario. Antes de empezar verás la ficha del rival con su posición, sus últimos resultados y tus notas de scouting.","Durante el partido apunta cada punto con los botones de ataque, bloqueo, saque y error. El modo acta lleva el marcador, las rotaciones y los cambios.","Comparte “Marcador para las familias” para que sigan el resultado en directo.","El scouting te da además conclusiones en lenguaje claro, por dónde se ataca y cómo rinde el ataque según la recepción. Cada dato se explica en “Qué significa cada cosa”.","Con las funciones avanzadas activadas tienes el modo Scouting: jugador, acción y calidad (# + ! − =) en tres toques. Saca la recepción positiva, la eficacia de ataque y el side-out, y el marcador se lleva solo.","Al terminar tienes el resumen, el tiempo de juego de cada jugador y el rendimiento por rotación."]],
- ["📣","Resultado, informe del rival y vídeo","cal",["Al acabar un partido, pulsa “Compartir resultado” debajo del marcador: crea una imagen con el resultado, los parciales y los máximos anotadores para mandar al grupo.","Antes de un partido, abre “Ficha del rival” y pulsa “Informe del rival en PDF”: clasificación, sus últimos resultados, cómo os fue contra ellos, tus notas y un hueco para escribir el plan de partido.","Con todas las funciones activadas y el scouting apuntado, verás “Vídeo del partido”: pega el enlace de YouTube, escribe en qué minuto empieza el set 1 y toca cualquier acción para ver ese momento.","Si el partido está en el canal de YouTube del club, la app lo encuentra sola y te ofrece “Usar este vídeo” (necesita la versión 6 del script de la hoja).","Con “Apuntar viendo el vídeo” haces el scouting en casa: el vídeo se queda fijo arriba y cada toque guarda su minuto. Salen los mismos porcentajes de ataque, recepción, saque y defensa.","Si apuntas en directo durante el partido, solo tienes que decir en qué minuto empieza el set 1 para que cuadre."]],
+ ["🏐","El día del partido","cal",["Abre el partido en Calendario. Antes de empezar verás la ficha del rival con su posición, sus últimos resultados y tus notas de scouting.","Pulsa “Abrir modo partido”: ocupa toda la pantalla y no se apaga. Toca un marcador para sumar un punto, o toca quién lo hace y luego Ataque, Bloqueo, Saque o Error. Si el rival hace 4 seguidos te propone pedir tiempo.","En “Cómo fue cada set” ves punto a punto cuándo os fuisteis y cuándo os remontaron.","Durante el partido apunta cada punto con los botones de ataque, bloqueo, saque y error. El modo acta lleva el marcador, las rotaciones y los cambios.","Comparte “Marcador para las familias” para que sigan el resultado en directo.","El scouting te da además conclusiones en lenguaje claro, por dónde se ataca y cómo rinde el ataque según la recepción. Cada dato se explica en “Qué significa cada cosa”.","Con las funciones avanzadas activadas tienes el modo Scouting: jugador, acción y calidad (# + ! − =) en tres toques. Saca la recepción positiva, la eficacia de ataque y el side-out, y el marcador se lleva solo.","Al terminar tienes el resumen, el tiempo de juego de cada jugador y el rendimiento por rotación."]],
+ ["📣","Resultado, informe del rival y vídeo","cal",["Al acabar un partido, pulsa “Compartir resultado” debajo del marcador: crea una imagen con el resultado, los parciales y los máximos anotadores para mandar al grupo.","Antes de un partido, abre “Ficha del rival” y pulsa “Informe del rival en PDF”: clasificación, sus últimos resultados, cómo os fue contra ellos, tus notas y un hueco para escribir el plan de partido.","Con todas las funciones activadas y el scouting apuntado, verás “Vídeo del partido”: pega el enlace de YouTube, escribe en qué minuto empieza el set 1 y toca cualquier acción para ver ese momento.","Si el partido está en el canal de YouTube del club, la app lo encuentra sola y te ofrece “Usar este vídeo” (necesita la versión 7 del script de la hoja).","Con “Apuntar viendo el vídeo” haces el scouting en casa: el vídeo se queda fijo arriba y cada toque guarda su minuto. Salen los mismos porcentajes de ataque, recepción, saque y defensa.","Si apuntas en directo durante el partido, solo tienes que decir en qué minuto empieza el set 1 para que cuadre."]],
  ["⭐","Trayectoria y exjugadores","roster",["En la ficha de cada jugador, en “Trayectoria”, apunta sus temporadas: año, equipo y categoría. Con “Poner enlace a su perfil” añades su Volleybox, Instagram o la web que tenga.","En Más › Exjugadores está la lista de los que han pasado por el club y dónde juegan ahora. Toca “Añadir exjugador”, pon su nombre y su enlace, y luego sus temporadas.","La app no puede traer la trayectoria sola: ni la federación ni Volleybox dejan leer esos datos. Se rellena a mano una vez y queda guardada."]],
  ["🏆","Liga, rivales y comparativa","leagues",["En Ligas ves clasificación, jornadas y equipos. Los datos de la federación se actualizan solos.","Toca cualquier equipo para ver sus últimos partidos en gráfico, su racha y su evolución en la tabla.","Al tocar el próximo partido de liga en el inicio se abre “Nosotros contra ellos”, con la comparativa y los rivales comunes.","Si un partido de liga está a 5 días o menos y no está en tu calendario, el inicio te avisa y lo crea con un botón."]],
  ["📊","Estadísticas","stats",["Reúne lo apuntado en los partidos: puntos, errores, eficacia y valoraciones por jugador y por partido.","“Evolución por partido” muestra la diferencia de puntos de cada encuentro; toca una barra para abrirlo.","Los mapas de ataque y saque enseñan desde dónde y hacia dónde se juega."]],
@@ -629,7 +670,7 @@ const GUIDE=[
  ["💪","Fuerza, carga y bienestar","roster",["En la ficha de cada jugador registras tests físicos (salto, alcance, fuerza) y ves su progreso.","Tras un entreno puedes enviar el enlace de bienestar: cada jugador puntúa esfuerzo, fatiga, sueño y dolor, y solo lo ve el entrenador.","El inicio avisa de lesiones activas y de cargas altas."]],
  ["💶","Cuotas y gastos","money",["Crea una cuota y marca quién la ha pagado; el inicio muestra las pendientes.","Apunta ingresos y gastos para llevar el saldo del equipo."]],
  ["📝","Notas y vídeos","notes",["En Notas guardas observaciones de entrenos y partidos.","En Vídeos guardas enlaces de partidos o jugadas para repasarlos con el equipo."]],
- ["☁️","Hoja de Google y otros entrenadores","settings",["En Más › Datos y Google conectas la hoja. Todo se guarda solo y además se rellenan pestañas legibles desde el ordenador.","Para sumar a otro entrenador, envíale el enlace de conexión con la clave del equipo desde esa misma pantalla.","Para un delegado o directivo usa “Acceso de solo lectura”: lo ve todo pero no puede cambiar nada.","Si dos móviles cambian cosas a la vez, la app combina los cambios al sincronizar.","En “Copia de seguridad” descargas un archivo con todo para guardarlo aparte.","Sin conexión la app sigue funcionando y sincroniza cuando vuelve la cobertura."]],
+ ["☁️","Hoja de Google y otros entrenadores","settings",["En Más › Datos y Google conectas la hoja. Todo se guarda solo y además se rellenan pestañas legibles desde el ordenador.","Para sumar a otro entrenador, envíale el enlace de conexión con la clave del equipo desde esa misma pantalla.","Para un delegado o directivo usa “Acceso de solo lectura”: lo ve todo pero no puede cambiar nada.","Si dos móviles cambian cosas a la vez, la app junta los cambios de los dos al sincronizar, sin que uno pise al otro. Solo una cosa: los puntos de un partido, que los apunte un único móvil.","En “Copia de seguridad” descargas un archivo con todo para guardarlo aparte.","Sin conexión la app sigue funcionando y sincroniza cuando vuelve la cobertura."]],
  ["📲","Instalar la app en el móvil",null,["En Android (Chrome): menú de los tres puntos › “Añadir a pantalla de inicio”.","En iPhone (Safari): botón Compartir › “Añadir a pantalla de inicio”.","Se abre como una app normal y funciona sin conexión."]]
 ];
 function vGuide(){return `<div class="card"><h2 style="margin-top:0">📖 Guía rápida</h2><p class="muted" style="margin-top:0">Qué puedes hacer y dónde está cada cosa. Toca un tema para abrirlo.</p><input type="search" placeholder="Buscar: convocatoria, cuotas, pizarra…" aria-label="Buscar en la guía" oninput="guideFilter(this.value)"></div>
@@ -644,7 +685,7 @@ function vMore(){
 /* ---------- PLANTILLA ---------- */
 function pct(pid){let n=0,ok=0;db.sessions.forEach(s=>{const v=s.att[pid];if(v){n++;if(v==="P"||v==="T")ok++}});return n?Math.round(ok*100/n):0}
 function vRoster(){
-  if(selPlayer)return vPlayer(player(selPlayer));
+  if(selPlayer)return vPlayer(player(selPlayer));if(rosterEdit)return vRosterEdit();
   const ps=sortedPlayers();
   return `<details class="card addcard" ${ps.length?"":"open"}><summary><b>＋ Añadir jugador/a</b></summary>
   <form onsubmit="addPlayer(event)">
@@ -653,8 +694,8 @@ function vRoster(){
    <details style="margin-top:8px"><summary class="muted">Datos físicos (opcional)</summary>${physFields({})}</details>
    <div class="row" style="margin-top:10px"><button class="btn">Añadir</button></div></form></details>
   ${fedTeams().length?`<div class="card"><div class="row"><div class="grow"><b>⬇️ Importar de la federación</b><div class="muted">Trae los nombres de tu ficha federativa en un toque.</div></div><button class="btn small" onclick="importFed()">Importar</button></div></div>`:""}
-  <div class="card"><h2>Plantilla (${ps.length})</h2>
-  ${ps.length?Object.keys(POSC).filter(k=>ps.some(p=>(POSC[p.pos]?p.pos:"Otro")===k)).map(k=>{const g=ps.filter(p=>(POSC[p.pos]?p.pos:"Otro")===k);return `<div class="pos-h" style="--pc:${pc(k)}">${POSN[k]} (${g.length})</div><ul class="list">${g.map(p=>`<li class="click" onclick="selPlayer='${p.id}';render();scrollTo(0,0)">${avatar(p)}
+  <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Plantilla (${ps.length})</h2>${ps.length?`<button class="btn ${incomplete().length?"":"sec"} small" onclick="openRosterEdit()">🔢 Dorsales y posiciones</button>`:""}</div>
+  ${ps.length?Object.keys(POSC).filter(k=>ps.some(p=>(POSC[p.pos]?p.pos:"Otro")===k)).map(k=>{const g=ps.filter(p=>(POSC[p.pos]?p.pos:"Otro")===k);return `<div class="pos-h" style="--pc:${pc(k)}">${posn()[k]} (${g.length})</div><ul class="list">${g.map(p=>`<li class="click" onclick="selPlayer='${p.id}';render();scrollTo(0,0)">${avatar(p)}
     <div class="grow"><div><b>${esc(p.number?"#"+p.number+" ":"")}${esc(p.name)}</b>${injTag(p)}</div><div class="muted">${physLine(p)||esc(p.pos)} · ${pct(p.id)}% asist.</div></div><span>›</span></li>`).join("")}</ul>`}).join("")
    :`<div class="empty">Todavía no hay nadie. Añade a tu equipo aquí arriba o impórtalo de la federación.</div>`}</div>
   <details class="card"><summary><b>Pegar lista de jugadores</b></summary>
@@ -665,10 +706,10 @@ function vRoster(){
 }
 function teamSummary(ps){const ages=ps.map(p=>age(p.birth)).filter(x=>x!=null);
   const byPos=Object.keys(POSC).map(k=>({k,g:ps.filter(p=>p.pos===k)})).filter(x=>x.g.length);
-  return `<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:4px 0 12px">Resumen del equipo</h2><button class="btn sec small" onclick="testDay()">📏 Día de pruebas</button></div><p class="muted" style="margin-top:-6px">Lo normal de cada grupo: se suman los datos de todas y se divide entre cuántas son.</p><div class="kpis"><div class="kpi"><b>${ages.length?mean(ages):"–"}</b><small>edad media</small></div><div class="kpi"><b>${mean(ps.map(p=>p.height))??"–"}</b><small>altura media (cm)</small></div><div class="kpi"><b>${mean(ps.map(p=>p.spike))??"–"}</b><small>alcance ataque (cm)</small></div></div>
-  <div style="overflow-x:auto;margin-top:10px"><table class="tbl"><thead><tr><th>Posición</th><th>Cuántas</th><th>Edad</th><th>Altura</th><th>Peso</th><th>Alc. ataque</th><th>Alc. bloqueo</th></tr></thead><tbody>
+  return `<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:4px 0 12px">Resumen del equipo</h2><button class="btn sec small" onclick="testDay()">📏 Día de pruebas</button></div><p class="muted" style="margin-top:-6px">Lo normal de cada grupo: se suman los datos de todo el grupo y se divide entre cuántas personas son.</p><div class="kpis"><div class="kpi"><b>${ages.length?mean(ages):"–"}</b><small>edad media</small></div><div class="kpi"><b>${mean(ps.map(p=>p.height))??"–"}</b><small>altura media (cm)</small></div><div class="kpi"><b>${mean(ps.map(p=>p.spike))??"–"}</b><small>alcance ataque (cm)</small></div></div>
+  <div style="overflow-x:auto;margin-top:10px"><table class="tbl"><thead><tr><th>Posición</th><th>Nº</th><th>Edad</th><th>Altura</th><th>Peso</th><th>Alc. ataque</th><th>Alc. bloqueo</th></tr></thead><tbody>
   ${byPos.map(({k,g})=>`<tr><td>${posTag(k)}</td><td>${g.length}</td><td>${mean(g.map(p=>age(p.birth)).filter(x=>x!=null))??"–"}</td><td>${mean(g.map(p=>p.height))??"–"}</td><td>${mean(g.map(p=>p.weight))??"–"}</td><td>${mean(g.map(p=>p.spike))??"–"}</td><td>${mean(g.map(p=>p.block))??"–"}</td></tr>`).join("")}
-  </tbody></table></div>${(()=>{const g=byPos[0];if(!g)return "";const h=mean(g.g.map(p=>p.height));return `<p class="muted" style="margin-bottom:0">Cómo se lee: hay <b>${g.g.length} ${(POSN[g.k]||"").toLowerCase()}</b>${h?` y, juntándolas, su altura media es <b>${h} cm</b>`:""}. Altura y alcances en cm, peso en kg, edad en años.</p>`})()}</div>`}
+  </tbody></table></div>${(()=>{const g=byPos[0];if(!g)return "";const h=mean(g.g.map(p=>p.height));return `<p class="muted" style="margin-bottom:0">Cómo se lee: hay <b>${g.g.length} ${(posn()[g.k]||"").toLowerCase()}</b>${h?` y, juntándolas, su altura media es <b>${h} cm</b>`:""}. Altura y alcances en cm, peso en kg, edad en años.</p>`})()}</div>`}
 function bulkAdd(){const lines=$("#bulk").value.split(/\n/).map(l=>l.trim()).filter(Boolean);let n=0;
   const map={colocador:"Colocador",colocadora:"Colocador",opuesto:"Opuesto",opuesta:"Opuesto",receptor:"Receptor",receptora:"Receptor",central:"Central",libero:"Líbero","líbero":"Líbero"};
   lines.forEach(l=>{let m=l.match(/^#?(\d+)[\s.,;:-]+(.*)$/);let num="",rest=l;if(m){num=m[1];rest=m[2]}
@@ -698,7 +739,7 @@ function delPlayer(id){if(!confirm("¿Eliminar a esta persona de la plantilla?")
 
 /* ficha de jugadora */
 function physCard(p){const same=db.players.filter(x=>x.pos===p.pos&&x.id!==p.id);
-  const cmp=(v,k,u)=>{if(!v)return "";const m=mean(same.map(x=>x[k]));if(!m)return "";const d=Math.round(v-m);return `<small class="${d>=0?"money-in":"money-out"}" style="display:block">${d>=0?"+":""}${d} ${u} vs ${(POSN[p.pos]||"su posición").toLowerCase()}</small>`};
+  const cmp=(v,k,u)=>{if(!v)return "";const m=mean(same.map(x=>x[k]));if(!m)return "";const d=Math.round(v-m);return `<small class="${d>=0?"money-in":"money-out"}" style="display:block">${d>=0?"+":""}${d} ${u} vs ${(posn()[p.pos]||"su posición").toLowerCase()}</small>`};
   const it=(v,l,extra)=>`<div class="kpi"><b>${v||"–"}</b><small>${l}</small>${extra||""}</div>`;
   const a=age(p.birth);
   if(!p.birth&&!p.height&&!p.weight&&!p.spike&&!p.block)return `<div class="card"><h3>Datos físicos</h3><p class="muted" style="margin:0 0 8px">Aún no hay datos. Añade edad, altura, peso y alcances desde Editar.</p><button class="btn sec small" onclick="editPlayer('${p.id}')">Añadir datos</button></div>`;
@@ -720,7 +761,7 @@ function vPlayer(p){
   ${r.pts?`<div class="card"><h3>Cómo puntúa</h3><div class="bar" style="height:14px;display:flex">${["A","B","S"].map((t,i)=>r[t]?`<i style="width:${r[t]*100/r.pts}%;background:${["#1f6feb","#7c3aed","#16a34a"][i]}"></i>`:"").join("")}</div><div class="muted" style="margin-top:6px">Ataque ${r.A} · Bloqueo ${r.B} · Saque ${r.S}</div></div>`:""}
   ${careerCard(p)}
   ${adv(scoutPlayerCard(p)+injCard(p)+loadCard(p)+goalsCard(p)+physCard(p)+testsCard(p))}
-  <div class="card"><h3>📝 Notas sobre ella</h3>
+  <div class="card"><h3>📝 Notas del entrenador</h3>
    <form onsubmit="addNote(event,'${p.id}')"><textarea name="text" rows="2" placeholder="Ej.: trabajar la recepción en zona 5, habló de su lesión…" required></textarea><div class="row" style="margin-top:6px"><button class="btn small">Guardar nota</button></div></form>
    ${notes.map(n=>`<div style="margin-top:10px;border-top:1px solid var(--line);padding-top:8px"><span class="muted">${fmtDate(n.date)}</span> <div class="note">${esc(n.text)}</div></div>`).join("")}</div>
   <div class="card"><h3>Últimas sesiones</h3>${past.length?`<ul class="list">${past.map(s=>`<li><div class="grow">${sessLabel(s)}</div><span class="pill ${s.att[p.id]==="P"?"ok":s.att[p.id]==="A"?"bad":"warn"}">${ATT[s.att[p.id]]}</span></li>`).join("")}</ul>`:'<div class="muted">Sin registros.</div>'}</div>
@@ -731,7 +772,7 @@ function vPlayer(p){
 /* ---------- CALENDARIO, CONVOCATORIA Y ASISTENCIA ---------- */
 function rsvpCount(s){const r=s.rsvp||{};const c={si:0,no:0,duda:0,none:0};db.players.forEach(p=>{c[r[p.id]||"none"]++});return c}
 function vCal(){
-  if(selSession)return vSession(sess(selSession));
+  if(selSession)return mm&&sess(selSession)?vMM(sess(selSession)):vSession(sess(selSession));
   const up=db.sessions.filter(s=>s.date>=today()).sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||"")));
   const past=db.sessions.filter(s=>s.date<today()).sort((a,b)=>b.date.localeCompare(a.date));
   const ps=sortedPlayers();
@@ -741,15 +782,15 @@ function vCal(){
   return `${weekCard()}<details class="card addcard" ${db.sessions.length?"":"open"}><summary><b>＋ Nuevo entreno o partido</b></summary>
   <form onsubmit="addSession(event)" style="margin-top:10px">
    <div class="seg" id="segType"><button type="button" class="on" data-v="entreno" onclick="segPick(this)">Entreno</button><button type="button" data-v="partido" onclick="segPick(this)">Partido</button></div>
-   <div class="row" style="margin-top:8px"><input name="date" type="date" value="${today()}" class="grow" style="width:auto"><input name="time" type="time" class="grow" style="width:auto"></div>
-   <input name="title" placeholder="Rival o nota (opcional)" style="margin-top:8px"><input name="place" placeholder="Lugar (opcional)" style="margin-top:8px">
+   <div class="row" style="margin-top:8px"><input name="date" type="date" aria-label="Fecha" value="${today()}" onchange="repUpd()" class="grow" style="width:auto"><input name="time" aria-label="Hora" type="time" class="grow" style="width:auto"></div>
+   <input name="title" placeholder="Rival o nota (opcional)" style="margin-top:8px"><input name="place" placeholder="Lugar (opcional)" style="margin-top:8px">${repForm()}
    <div class="row" style="margin-top:10px"><button class="btn">Crear</button></div></form></details>
-  <div class="card"><h2>Próximos</h2>${up.length?`<ul class="list">${up.map(li).join("")}</ul>`:`<div class="empty">Nada programado.</div>`}</div>
-  <div class="card"><h2>Pasados</h2>${past.length?`<ul class="list">${past.map(li).join("")}</ul>`:`<div class="empty">Aún no hay sesiones pasadas.</div>`}</div>
+  <div class="card"><h2>Próximos</h2>${up.length?`${calList(up,li,6)}`:`<div class="empty">Nada programado.</div>`}</div>
+  <div class="card"><h2>Pasados</h2>${past.length?`${calList(past,li,6)}`:`<div class="empty">Aún no hay sesiones pasadas.</div>`}</div>
   ${ps.length&&db.sessions.length?`<details class="card"><summary><b>📊 Asistencia por jugador/a</b></summary><ul class="list" style="margin-top:8px">${ps.map(p=>`<li><div class="grow"><div>${esc(p.name)}</div><div class="bar"><i style="width:${pct(p.id)}%"></i></div></div><b>${pct(p.id)}%</b></li>`).join("")}</ul></details>`:""}`;
 }
-function segPick(b){b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))}
-function addSession(e){e.preventDefault();const f=e.target;const type=$("#segType .on").dataset.v;const s={id:uid(),date:f.date.value||today(),time:f.time.value,place:f.place.value.trim(),type,title:f.title.value.trim(),att:{},rsvp:{},ev:[],plan:[]};db.sessions.push(s);save();selSession=s.id;render();scrollTo(0,0)}
+function segPick(b){b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));if(b.parentNode.id==="segType"){$("#repBox").hidden=b.dataset.v!=="entreno";repUpd()}}
+function addSession(e){e.preventDefault();const f=e.target;const type=$("#segType .on").dataset.v;const s={id:uid(),date:f.date.value||today(),time:f.time.value,place:f.place.value.trim(),type,title:f.title.value.trim(),att:{},rsvp:{},ev:[],plan:[]};const rp=repRead(f);if(rp){const ds=rp.dates.filter(d=>!db.sessions.some(x=>x.date===d&&x.type==="entreno"));if(!ds.length){toast(rp.days.length?"No queda ningún día por crear":"Toca los días que entrenáis");return}const rep=uid();ds.forEach(d=>db.sessions.push({...s,id:uid(),date:d,rep,att:{},rsvp:{},ev:[],plan:[]}));save();render();scrollTo(0,0);toast(ds.length+" entrenos creados");return}db.sessions.push(s);save();selSession=s.id;render();scrollTo(0,0)}
 function openSession(id){selSession=id;render();scrollTo(0,0)}
 function appUrl(){return location.href.split(/[?#]/)[0]}
 function confirmLink(s){return appUrl()+"?c="+s.id+"&s="+encodeURIComponent(sync.url)}
@@ -766,8 +807,8 @@ function vSession(s){
   <div class="card"><h2>${sessLabel(s)}</h2>${s.title?`<div>${esc(s.title)}</div>`:""}${s.place?`<div class="muted">📍 ${esc(s.place)}</div>`:""}
   <div class="row" style="margin-top:10px"><button class="btn sec small" onclick="editSession('${s.id}')">Editar</button><a class="btn sec small" href="${gcalLink(s)}" target="_blank" rel="noopener">📅 A Google Calendar</a></div></div>
   <details class="card" ${isUp&&!evs(s).length?"open":""}><summary><b>📣 Convocatoria</b> <span class="pill ok">Van ${r.si}</span> <span class="pill bad">No ${r.no}</span> <span class="pill warn">Duda ${r.duda}</span></summary>
-   <div class="row" style="margin-top:10px"><a class="btn small" href="https://wa.me/?text=${encodeURIComponent(waText(s))}" target="_blank" rel="noopener">💬 Enviar por WhatsApp</a>${sync.url?`<button class="btn sec small" onclick="copyText(confirmLink(sess('${s.id}')))">🔗 Copiar enlace</button><button class="btn sec small" onclick="pull(true)">↻ Ver respuestas nuevas</button>`:""}</div>
-   ${sync.url?"":`<p class="muted">Con la hoja de Google conectada (Más › Datos y Google), las jugadoras confirman solas desde el enlace. Mientras tanto, marca tú sus respuestas:</p>`}
+   <div class="row" style="margin-top:10px"><a class="btn small" href="https://wa.me/?text=${encodeURIComponent(waText(s))}" target="_blank" rel="noopener" onclick="sess('${s.id}').sent=Date.now();save()">💬 Enviar por WhatsApp</a>${sync.url?`<button class="btn sec small" onclick="copyText(confirmLink(sess('${s.id}')))">🔗 Copiar enlace</button><button class="btn sec small" onclick="pull(true)">↻ Ver respuestas nuevas</button>`:""}</div>
+   ${sync.url?"":`<p class="muted">Con la hoja de Google conectada (Más › Datos y Google), cada persona confirma sola desde el enlace. Mientras tanto, marca tú sus respuestas:</p>`}
    <div class="chips" style="margin-top:10px">${ps.map(p=>`<button class="chip ${s.rsvp[p.id]||""}" onclick="cycleRsvp('${s.id}','${p.id}')">${esc(p.number)} ${esc(p.name)}${injured(p)?" 🩹":""}${s.rsvp[p.id]?" · "+RSVP[s.rsvp[p.id]]:""}</button>`).join("")}</div>
    <p class="muted">Toca un nombre para cambiar su respuesta: Voy → No voy → Duda → sin respuesta.</p></details>
   ${(()=>{const live1=s.type==="partido"&&s.date<=today();const lista=`  <details class="card" ${isUp||(live1&&Object.keys(s.att).length)?"":"open"}><summary><b>✅ Pasar lista</b> <span class="pill">${cnt("P")+cnt("T")}/${ps.length}</span></summary>
@@ -775,7 +816,7 @@ function vSession(s){
   <div class="row"><button class="btn sec small" onclick="allPresent('${s.id}')">Todos presentes</button>${Object.keys(s.rsvp).length?`<button class="btn sec small" onclick="fromRsvp('${s.id}')">Copiar de la convocatoria</button>`:""}</div>
   ${ps.length?`<ul class="list">${ps.map(p=>`<li>${avatar(p)}<div class="grow">${esc(p.name)}</div>
     <div class="att">${Object.keys(ATT).map(k=>`<button title="${ATT[k]}" class="${k} ${s.att[p.id]===k?"on":""}" onclick="mark('${s.id}','${p.id}','${k}')">${k}</button>`).join("")}</div></li>`).join("")}</ul>
-    <p class="muted">P = presente · A = ausente · T = tarde · J = justificado</p>`:`<div class="empty">Primero añade jugadoras en Plantilla.</div>`}</details>`;const body=s.type==="partido"?rivalCard(s)+liveStats(s):adv(planCard(s));return live1?body+lista:lista+body})()}
+    <p class="muted">P = presente · A = ausente · T = tarde · J = justificado</p>`:`<div class="empty">Primero añade a tu equipo en Plantilla.</div>`}</details>`;const body=s.type==="partido"?rivalCard(s)+liveStats(s):adv(planCard(s));return live1?body+lista:lista+body})()}
   ${adv(wellCard(s))}
   <div class="card advh"><h3>Vídeos de esta sesión</h3>${videoList(db.videos.filter(v=>v.session===s.id))||'<div class="muted">Ninguno. Añádelos en Más › Vídeos.</div>'}</div>
   <button class="btn danger" onclick="delSession('${s.id}')">Eliminar sesión</button>`;
@@ -784,14 +825,15 @@ function editSession(id){const s=sess(id);const d=$("#dlg");
   d.innerHTML=`<form method="dialog" id="es"><h3>Editar sesión</h3><label>Tipo</label><select name="type"><option value="entreno" ${s.type==="entreno"?"selected":""}>Entreno</option><option value="partido" ${s.type==="partido"?"selected":""}>Partido</option></select>
   <div class="row"><div class="grow"><label>Fecha</label><input name="date" type="date" value="${s.date}"></div><div class="grow"><label>Hora</label><input name="time" type="time" value="${s.time||""}"></div></div>
   <label>Rival o nota</label><input name="title" value="${esc(s.title)}"><label>Lugar</label><input name="place" value="${esc(s.place)}">
+  ${serieNext(s).length?`<label class="checkl"><input type="checkbox" name="all"> Poner la misma hora y lugar en los ${serieNext(s).length} siguientes</label>`:""}
   <div class="row" style="margin-top:14px;justify-content:flex-end"><button value="cancel" class="btn sec">Cancelar</button><button value="ok" class="btn">Guardar</button></div></form>`;
-  d.showModal();d.onclose=()=>{if(d.returnValue==="ok"){const f=$("#es");Object.assign(s,{type:f.type.value,date:f.date.value||s.date,time:f.time.value,title:f.title.value.trim(),place:f.place.value.trim()});save();render()}}}
+  d.showModal();d.onclose=()=>{if(d.returnValue==="ok"){const f=$("#es");if(f.all&&f.all.checked)serieNext(s).forEach(x=>{x.time=f.time.value;x.place=f.place.value.trim()});Object.assign(s,{type:f.type.value,date:f.date.value||s.date,time:f.time.value,title:f.title.value.trim(),place:f.place.value.trim()});save();render()}}}
 function cycleRsvp(sid,pid){const s=sess(sid);s.rsvp=s.rsvp||{};const order=[undefined,"si","no","duda"];const n=order[(order.indexOf(s.rsvp[pid])+1)%4];if(n)s.rsvp[pid]=n;else delete s.rsvp[pid];s.rsvpT=s.rsvpT||{};s.rsvpT[pid]=Date.now();keepScroll(save)}
 function fromRsvp(sid){const s=sess(sid);Object.entries(s.rsvp||{}).forEach(([pid,v])=>{if(v==="si")s.att[pid]="P";else if(v==="no")s.att[pid]="A"});keepScroll(save)}
 function copyText(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Enlace copiado")).catch(()=>prompt("Copia el enlace:",t))}
 function mark(sid,pid,k){const s=sess(sid);if(s.att[pid]===k)delete s.att[pid];else s.att[pid]=k;keepScroll(save)}
 function allPresent(sid){const s=sess(sid);db.players.forEach(p=>s.att[p.id]="P");keepScroll(save)}
-function delSession(id){if(!confirm("¿Eliminar esta sesión y todo lo apuntado en ella?"))return;db.sessions=db.sessions.filter(s=>s.id!==id);db.videos.forEach(v=>{if(v.session===id)v.session=""});selSession=null;save();render()}
+function delSession(id){const s0=sess(id),nx=serieNext(s0);if(nx.length){delSerieAsk(s0,nx);return}if(!confirm("¿Eliminar esta sesión y todo lo apuntado en ella?"))return;db.sessions=db.sessions.filter(s=>s.id!==id);db.videos.forEach(v=>{if(v.session===id)v.session=""});selSession=null;save();render()}
 
 /* plan de entreno */
 /* plan de entreno v2 */
@@ -853,10 +895,10 @@ function liveStats(s){
     if(statMode==="pts")return `<div class="att stat">${Object.keys(ST).map(t=>`<button class="st ${t}" onclick="addEv('${s.id}','${p.id}','${t}')" title="${ST[t]}"><small>${ST[t].slice(0,3)}</small><b>${cnt(e,p.id,t)}</b></button>`).join("")}</div>`;
     const t=statMode==="rec"?"r":"q";const vs=e.filter(x=>x.p===p.id&&x.t===t).map(x=>x.v);
     return `<div class="att stat">${[0,1,2,3].map(v=>`<button onclick="addEv('${s.id}','${p.id}','${t}',${v})"><small>nota ${v}</small><b>${vs.filter(x=>x===v).length}</b></button>`).join("")}</div><span class="pill">media ${avg(vs)??"–"}</span>`};
-  const help={pts:"Toca cómo gana el punto cada jugadora, o “Error” si lo regala. Los dos botones de arriba apuntan los puntos del rival.",
+  const help={pts:"Toca cómo gana el punto cada persona, o “Error” si lo regala. Los dos botones de arriba apuntan los puntos del rival.",
     rec:"Nota de cada recepción: 0 = error o punto rival, 1 = mala (sin ataque), 2 = buena (pocas opciones), 3 = perfecta (todas las opciones).",
     map:"",sc:"Toca jugador, acción y calidad. # en saque, ataque o bloqueo suma punto nuestro; = suma punto del rival. El marcador se actualiza solo. Los puntos del rival sin toque nuestro, con los botones de arriba.",srv:"Nota de cada saque: 0 = error, 1 = fácil para el rival, 2 = les complica, 3 = ace. Va aparte del marcador: si fue ace o error, apúntalo también en Puntos."}[statMode];
-  return `<div class="card"><h2>📊 Partido en directo</h2>${liveShare(s)}
+  return `<div class="card"><h2>📊 Partido en directo</h2><button class="btn mmbtn" onclick="mmOpen('${s.id}')">🏟️ Abrir modo partido</button>${liveShare(s)}
   <div class="seg" style="margin-bottom:8px">${[1,2,3,4,5].map(n=>`<button class="${n===set?"on":""}" onclick="setSet('${s.id}',${n})">Set ${n}</button>`).join("")}</div>
   ${setBanner(s)}
   <div class="score"><div>${us}<small>${esc(db.team)}</small></div><span class="sep">–</span><div>${them}<small>${esc(s.title||"Rival")}</small></div></div>
@@ -866,7 +908,7 @@ function liveStats(s){
   <div class="seg" style="margin-bottom:8px">${[["pts","Puntos"],...(simple?[]:[["sc","🔬 Scouting"]]),["map","🎯 Mapa"],["rec","Recep. 0-3"],["srv","Saque 0-3"]].map(([k,l])=>`<button class="${statMode===k?"on":""}" onclick="statMode='${k}';keepScroll(()=>{})">${l}</button>`).join("")}</div>
   ${help?`<p class="muted" style="margin-top:0">${help}</p>`:""}
   ${statMode==="sc"&&ps.length?scoutLive(s,set,ps):statMode==="map"?(ps.length?mapLive(s,set,ps):`<div class="muted">Marca primero quién está presente en “Pasar lista”.</div>`):ps.length?`<ul class="list">${ps.map(p=>`<li style="flex-wrap:wrap"><div class="grow" style="min-width:100px"><b>${esc(p.number)}</b> ${esc(p.name)}</div>${row(p)}</li>`).join("")}</ul>`:`<div class="muted">Marca primero quién está presente en “Pasar lista”.</div>`}
-  <div class="row" style="margin-top:10px"><button class="btn sec" onclick="undoEv('${s.id}')">↶ Deshacer último</button>${evs(s).length?`<button class="btn sec" onclick="openActa('${s.id}')">📄 Ver acta</button><button class="btn sec" onclick="shareMatch('${s.id}')">📣 Compartir resultado</button>`:""}</div></div>${adv(scoutCard([s],"Scouting de este partido")+scoutVideoCard(s))}`;
+  <div class="row" style="margin-top:10px"><button class="btn sec" onclick="undoEv('${s.id}')">↶ Deshacer último</button>${evs(s).length?`<button class="btn sec" onclick="openActa('${s.id}')">📄 Ver acta</button><button class="btn sec" onclick="shareMatch('${s.id}')">📣 Compartir resultado</button>`:""}</div></div>${flowCard(s)}${adv(scoutCard([s],"Scouting de este partido")+scoutVideoCard(s))}`;
 }
 /* ---------- SCOUTING TOQUE A TOQUE ---------- */
 // evento: {p, t:"k", k:S|R|C|A|B|D, v:"#"|"+"|"!"|"-"|"=", s:set, at}. Si es punto (# en saque, ataque o bloqueo) o error (=), se añade además el evento clásico con auto:1 para que marcador, acta y estadísticas sigan cuadrando.
@@ -1235,6 +1277,97 @@ function addEv(sid,p,t,v){const s=sess(sid);const e={p,t,s:s.set||1};if(v!==unde
 function undoEv(sid){const s=sess(sid);if(!evs(s).length)return;let x=s.ev.pop();if(x.auto&&s.ev.length&&s.ev[s.ev.length-1].t==="k")x=s.ev.pop();keepScroll(save);if(x.t==="k"){toast("Deshecho: "+SK[x.k].toLowerCase()+" "+x.v+" de "+(player(x.p)?.name||""));return}
   const lbl={A:"ataque",B:"bloqueo",S:"saque",E:"error",r:"recepción",q:"nota de saque"}[x.t];
   toast("Deshecho: "+(x.t==="T"?"tiempo muerto":x.t==="C"?"cambio":x.t==="P"?"punto nuestro":x.p==="opp"?(x.t==="E"?"error del rival":"punto del rival"):lbl+" de "+(player(x.p)?.name||"")))}
+/* ---------- PENDIENTE (INICIO) ---------- */
+const incomplete=()=>db.players.filter(p=>!p.demo&&(!p.number||!p.pos||p.pos==="Otro"));
+const sName=s=>(s.type==="partido"?"partido"+(s.title?" · "+s.title:""):"entreno")+" del "+fmtDate(s.date);
+function todoCard(){if(sync.ro||!db.players.length)return "";const td=today(),L=[];const open=id=>`tab='cal';openSession('${id}')`;
+  const ss=[...db.sessions].sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||"")));
+  ss.filter(s=>s.date===td).forEach(s=>{const n=Object.keys(s.att).length,over=s.type==="partido"&&setScores(s).won>=3||setScores(s).lost>=3;
+    if(s.type==="partido"&&!over)L.push(["🏟️",`Hoy hay partido${s.time?" a las "+s.time:""}`,esc(s.title||""),"Modo partido",`mm='${s.id}';${open(s.id)}`]);
+    else if(s.type!=="partido"&&!n)L.push(["✅",`Hoy hay entreno${s.time?" a las "+s.time:""}`,esc(s.place||""),"Pasar lista",open(s.id)])});
+  ss.filter(s=>s.date<td&&s.date>=addDays(td,-7)&&!Object.keys(s.att).length).reverse().slice(0,2).forEach(s=>L.push(["📋","Falta pasar lista",esc(sName(s)),"Pasar lista",open(s.id)]));
+  const nx=ss.find(s=>s.date>td&&s.date<=addDays(td,3)&&!Object.keys(s.rsvp||{}).length&&!(s.sent));
+  if(nx)L.push(["📣","Convocatoria sin enviar",esc(sName(nx)),"Convocar",open(nx.id)]);
+  const inc=incomplete().length;if(inc)L.push(["🔢",inc===1?"A 1 persona le falta dorsal o posición":`A ${inc} ${plu()} les falta dorsal o posición`,"Hace falta para la táctica y el modo partido","Completar","openRosterEdit()"]);
+  if(!L.length)return "";
+  return `<div class="card todo"><h2>Pendiente</h2>${L.slice(0,4).map(([i,t,d,b,f])=>`<div class="todo-r"><span aria-hidden="true">${i}</span><div class="grow"><b>${t}</b>${d?`<div class="muted">${d}</div>`:""}</div><button class="btn small" onclick="${f}">${b}</button></div>`).join("")}</div>`}
+
+/* ---------- DORSALES Y POSICIONES DE UNA VEZ ---------- */
+const RPOS=["Colocador","Opuesto","Receptor","Central","Líbero"],RAB=["Col","Opu","Rec","Cen","Líb"];
+function openRosterEdit(){tab="roster";selPlayer=null;rosterEdit=true;render();scrollTo(0,0)}
+let reOrder=null;
+function vRosterEdit(){const ps=[...db.players].sort((a,b)=>a.name.localeCompare(b.name));
+  return `<div class="row" style="margin-bottom:10px"><button class="btn sec small" onclick="rosterEdit=false;render();scrollTo(0,0)">‹ Plantilla</button></div>
+  <div class="card"><h2>Dorsales y posiciones</h2><p class="muted" style="margin-top:0">Escribe el dorsal y toca la posición. Se guarda solo.</p><p id="reMsg" class="re-msg" role="status">${reMsg()}</p>
+  <ul class="list re-list">${ps.map(p=>`<li data-id="${p.id}"><div class="re-top"><b class="grow">${esc(p.name)}</b><input type="text" inputmode="numeric" maxlength="3" aria-label="Dorsal de ${esc(p.name)}" placeholder="Nº" value="${esc(p.number||"")}" oninput="reNum('${p.id}',this)" onkeydown="if(event.key==='Enter'){event.preventDefault();reNext(this)}"></div>
+   <div class="re-pos">${RPOS.map((x,i)=>`<button type="button" style="--pc:${pc(x)}" aria-label="${x}" aria-pressed="${p.pos===x}" class="${p.pos===x?"on":""}" onclick="rePos('${p.id}','${x}',this)">${RAB[i]}</button>`).join("")}</div></li>`).join("")}</ul>
+  <button class="btn" style="width:100%;margin-top:12px" onclick="rosterEdit=false;render();scrollTo(0,0)">Listo</button></div>`}
+function reMsg(){const n=db.players.filter(p=>p.number&&p.pos&&p.pos!=="Otro").length;const c={};db.players.forEach(p=>{if(p.number)(c[+p.number]=c[+p.number]||[]).push(p.name.split(" ")[0])});const dup=Object.entries(c).filter(([,a])=>a.length>1);
+  return `${n} de ${db.players.length} completos`+dup.map(([k,a])=>` · <span class="money-out">⚠️ ${esc(a.join(" y "))} tienen el ${k}</span>`).join("")}
+function reNum(id,inp){const v=inp.value.replace(/\D/g,"");if(v!==inp.value)inp.value=v;player(id).number=v;save();$("#reMsg").innerHTML=reMsg()}
+function rePos(id,x,b){const p=player(id);p.pos=p.pos===x?"Otro":x;save();b.parentNode.querySelectorAll("button").forEach(y=>{const on=y===b&&p.pos===x;y.classList.toggle("on",on);y.setAttribute("aria-pressed",on)});$("#reMsg").innerHTML=reMsg()}
+function reNext(inp){const a=[...document.querySelectorAll(".re-list input")];const n=a[a.indexOf(inp)+1];if(n)n.focus();else inp.blur()}
+
+/* ---------- ENTRENOS QUE SE REPITEN ---------- */
+const WD=["L","M","X","J","V","S","D"],WDN=["lunes","martes","miércoles","jueves","viernes","sábado","domingo"];
+const wdOf=d=>(new Date(d+"T12:00").getDay()+6)%7;
+function seasonEnd(d){const y=+d.slice(0,4),m=+d.slice(5,7);return (m>=7?y+1:y)+"-06-15"}
+function repDates(from,to,days){const o=[];for(let d=from;d<=to&&o.length<200;d=addDays(d,1))if(days.includes(wdOf(d)))o.push(d);return o}
+function repForm(){return `<details class="rep" id="repBox" ontoggle="repUpd()"><summary>🔁 Repetir todas las semanas</summary><div class="rep-days">${WD.map((w,i)=>`<button type="button" data-d="${i}" aria-label="${WDN[i]}" aria-pressed="false" onclick="const on=this.classList.toggle('on');this.setAttribute('aria-pressed',on);repUpd()">${w}</button>`).join("")}</div><label>Hasta el día</label><input type="date" name="until" value="${seasonEnd(today())}" onchange="repUpd()"><p class="muted" id="repMsg" style="margin:8px 0 0"></p></details>`}
+function repRead(f){const b=$("#repBox");if(!b||!b.open||$("#segType .on").dataset.v!=="entreno")return null;const days=[...b.querySelectorAll(".rep-days .on")].map(x=>+x.dataset.d);return {days,dates:days.length&&f.until.value?repDates(f.date.value||today(),f.until.value,days):[]}}
+function repUpd(){const b=$("#repBox");if(!b)return;const f=b.closest("form");const r=repRead(f);const m=$("#repMsg"),btn=f.querySelector("button.btn");if(!r){btn.textContent="Crear";return}
+  const dup=r.dates.filter(d=>db.sessions.some(s=>s.date===d&&s.type==="entreno")).length;const n=r.dates.length-dup;
+  m.textContent=!r.days.length?"Toca los días que entrenáis.":!r.dates.length?"No hay ningún día entre esas fechas.":`Se crean ${n} entrenos, del ${fmtDate(r.dates[0])} al ${fmtDate(r.dates[r.dates.length-1])}.`+(dup?` Hay ${dup} días que ya tienen entreno y se saltan.`:"");btn.textContent=n?`Crear ${n} entrenos`:"Crear"}
+function serieNext(s){return s.rep?db.sessions.filter(x=>x.rep===s.rep&&x.id!==s.id&&x.date>s.date&&!Object.keys(x.att).length):[]}
+function dropSessions(ids){const S=new Set(ids);db.sessions=db.sessions.filter(s=>!S.has(s.id));db.videos.forEach(v=>{if(S.has(v.session))v.session=""});selSession=null;save();render();scrollTo(0,0)}
+function delSerieAsk(s,nx){const d=$("#dlg");d.innerHTML=`<form method="dialog"><h3>Este entreno se repite</h3><p>¿Qué quieres eliminar?</p><div class="col"><button value="one" class="btn sec">Solo el del ${fmtDate(s.date)}</button><button value="all" class="btn danger">Este y los ${nx.length} siguientes</button><button value="cancel" class="btn sec">Cancelar</button></div></form>`;d.returnValue="cancel";d.showModal();
+  d.onclose=()=>{if(d.returnValue==="one")dropSessions([s.id]);else if(d.returnValue==="all")dropSessions([s.id,...nx.map(x=>x.id)])}}
+function calList(a,li,max){return `<ul class="list">${a.slice(0,max).map(li).join("")}</ul>`+(a.length>max?`<details class="morelist"><summary>Ver los otros ${a.length-max}</summary><ul class="list">${a.slice(max).map(li).join("")}</ul></details>`:"")}
+
+/* ---------- CÓMO FUE CADA SET ---------- */
+function setLog(s,n){return evs(s).filter(e=>(e.s||1)===n).map(e=>isOurPt(e)?"us":isTheirPt(e)?"them":null).filter(Boolean)}
+function streakNow(log){let n=0;for(let i=log.length-1;i>=0&&log[i]===log[log.length-1];i--)n++;return {w:log[log.length-1],n}}
+function flowSvg(log,big){let d=0;const v=[0,...log.map(w=>d+=w==="us"?1:-1)];const mx=Math.max(3,...v.map(Math.abs)),W=320,H=big?84:46,mid=H/2,N=Math.max(log.length,big?1:30);
+  const X=i=>(i*W/N).toFixed(1),Y=y=>(mid-y*(mid-5)/mx).toFixed(1);const pts=v.map((y,i)=>X(i)+","+Y(y));
+  const id="fl"+Math.random().toString(36).slice(2,7);const area=`M0,${mid} L${pts.join(" L")} L${X(v.length-1)},${mid} Z`;
+  return `<svg class="flow" viewBox="0 0 ${W} ${H}" role="img" aria-label="Diferencia de puntos durante el set, ahora ${d>0?"+":""}${d}"><clipPath id="${id}u"><rect width="${W}" height="${mid}"/></clipPath><clipPath id="${id}d"><rect y="${mid}" width="${W}" height="${mid}"/></clipPath><path d="${area}" fill="var(--ok)" opacity=".35" clip-path="url(#${id}u)"/><path d="${area}" fill="var(--bad)" opacity=".35" clip-path="url(#${id}d)"/><line x1="0" x2="${W}" y1="${mid}" y2="${mid}" stroke="currentColor" opacity=".35"/><polyline points="${pts.join(" ")}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="${X(v.length-1)}" cy="${Y(d)}" r="3.5" fill="currentColor"/></svg>`}
+function bestRun(log,w){let b=0,n=0;log.forEach(x=>{n=x===w?n+1:0;b=Math.max(b,n)});return b}
+function flowCard(s){const sc=setScores(s);if(!sc.sets.length)return "";
+  const rows=sc.sets.map(x=>{const log=setLog(s,x.n);let d=0,up=0,dn=0;log.forEach(w=>{d+=w==="us"?1:-1;up=Math.max(up,d);dn=Math.min(dn,d)});const won=x.us>x.them;
+    const f=[`Mejor racha nuestra: ${bestRun(log,"us")}`,`racha del rival: ${bestRun(log,"them")}`];if(setDone(x)){if(won&&dn<=-4)f.push(`remontada de ${-dn} puntos`);if(!won&&up>=4)f.push(`llegamos a ir ${up} arriba`)}
+    return `<div class="flowrow"><div class="row"><b class="grow">Set ${x.n}</b><span class="pill ${setDone(x)?won?"ok":"bad":""}">${x.us}-${x.them}</span></div>${flowSvg(log,true)}<div class="muted">${f.join(" · ")}</div></div>`}).join("");
+  return `<details class="card"><summary><b>📈 Cómo fue cada set</b></summary><p class="muted">La línea sube con cada punto nuestro y baja con cada punto del rival. En verde vamos por delante.</p>${rows}</details>`}
+
+/* ---------- MODO PARTIDO (PANTALLA COMPLETA) ---------- */
+let mmP=null,wakeL=null,wakeBusy=false;
+async function mmWake(){const on=!!mm&&document.body.classList.contains("mmode")&&document.visibilityState==="visible";
+  if(!on){if(wakeL){const w=wakeL;wakeL=null;w.release().catch(()=>{})}return}
+  if(wakeL||wakeBusy||!navigator.wakeLock)return;wakeBusy=true;try{const w=await navigator.wakeLock.request("screen");w.addEventListener("release",()=>{if(wakeL===w)wakeL=null});wakeL=w}catch(e){}wakeBusy=false;if(wakeL&&!mm)mmWake()}
+document.addEventListener("visibilitychange",()=>mmWake());
+function mmOpen(sid){mm=sid;mmP=null;selSession=sid;tab="cal";render();scrollTo(0,0)}
+function mmExit(){mm=null;mmP=null;render();scrollTo(0,0)}
+function mmPick(id){mmP=mmP===id?null:id;keepScroll(()=>{})}
+function mmAct(sid,t){if(!mmP)return;const s=sess(sid),p=player(mmP);if(!s.att[mmP])s.att[mmP]="P";const id=mmP;mmP=null;addEv(sid,id,t);toast(`${ST[t]} de ${p?p.name.split(" ")[0]:""}`)}
+function mmPt(sid,p,t){mmP=null;addEv(sid,p,t)}
+function vMM(s){const set=s.set||1,st=actaState(s,set),sc=setScores(s),log=setLog(s,set);const us=log.filter(x=>x==="us").length,them=log.length-us;
+  const srv=st?st.srv:log[log.length-1]||null;const to=k=>evs(s).filter(e=>(e.s||1)===set&&e.t==="T"&&(e.p==="opp")===(k==="opp")).length;const tu=to("us"),tr=to("opp");const run=streakNow(log);
+  const pres=sortedPlayers().filter(p=>present(s,p.id));const all=pres.length>=6?pres:sortedPlayers();
+  const cur={n:set,us,them},done=setDone(cur),over=sc.won>=3||sc.lost>=3;
+  const btn=(p,i)=>{if(!p)return `<span></span>`;const e=evs(s).filter(x=>x.p===p.id&&(x.s||1)===set);const pts=e.filter(x=>"ABS".includes(x.t)).length;
+    return `<button class="mm-p ${mmP===p.id?"on":""} ${i===0&&st&&st.srv==="us"?"srv":""}" style="--pc:${pc(p.pos)}" onclick="mmPick('${p.id}')" aria-pressed="${mmP===p.id}">${i!=null?`<i>${ROMAN[i]}</i>`:""}<b>${esc(p.number||p.name.slice(0,2).toUpperCase())}</b><span>${esc(p.name.split(" ")[0])}</span>${pts?`<em>${pts}</em>`:""}</button>`};
+  let court;if(st){const L=st.lu.map(player);const lib=st.A.libero&&player(st.A.libero);court=`<div class="mm-court rot"><div class="mm-net"></div>${[3,2,1,4,5,0].map(i=>btn(L[i],i)).join("")}</div>${lib&&!st.lu.includes(lib.id)?`<div class="mm-lib"><small>Líbero</small>${btn(lib)}</div>`:""}`}
+  else court=`<div class="mm-court all">${all.map(p=>btn(p)).join("")}</div>`;
+  const P=mmP&&player(mmP);
+  const alert=over?`<div class="mm-al ${sc.won>sc.lost?"win":""}"><b>${sc.won>sc.lost?"🏆 ¡Partido ganado!":"Partido terminado"} ${sc.won}-${sc.lost}</b><button onclick="shareMatch('${s.id}')">Compartir</button></div>`
+    :done&&set<5?`<div class="mm-al ${us>them?"win":""}"><b>Set ${set} ${us>them?"ganado":"perdido"} ${us}-${them}</b><button onclick="mmP=null;nextSet('${s.id}')">Empezar set ${set+1}</button></div>`
+    :run.w==="them"&&run.n>=4&&tu<2?`<div class="mm-al warn"><b>El rival lleva ${run.n} seguidos</b><button onclick="actaTO('${s.id}','us')">⏱ Pedir tiempo</button></div>`:"";
+  return `<div class="mm"><div class="mm-top"><button onclick="mmExit()" aria-label="Salir del modo partido">✕ Salir</button><div class="mm-sets" role="group" aria-label="Set">${[1,2,3,4,5].map(n=>{const x=sc.sets.find(y=>y.n===n);return `<button class="${n===set?"on":""} ${x&&setDone(x)?x.us>x.them?"w":"l":""}" onclick="mmP=null;setSet('${s.id}',${n})" aria-label="Set ${n}">${n}</button>`}).join("")}</div><button onclick="mmP=null;undoEv('${s.id}')" ${evs(s).length?"":"disabled"}>↶ Deshacer</button></div>
+  <div class="mm-score"><button class="us" onclick="mmPt('${s.id}','team','P')" aria-label="Punto nuestro, vamos ${us}"><small>${srv==="us"?"🏐 ":""}${esc(db.team)}</small><b>${us}</b><span>sets ${sc.won}</span></button><button class="them" onclick="mmPt('${s.id}','opp','R')" aria-label="Punto del rival, lleva ${them}"><small>${srv==="them"?"🏐 ":""}${esc((s.title||"Rival").replace(/^vs\.?\s+/i,""))}</small><b>${them}</b><span>sets ${sc.lost}</span></button></div>
+  ${alert||`<div class="mm-flow">${log.length?flowSvg(log):`<p>Toca un marcador para sumar un punto, o toca quién lo hace.</p>`}</div>`}
+  <div class="mm-mid">${court}</div>
+  <div class="mm-bot">${P?`<div class="mm-who">${esc(pname(P.id))} <button onclick="mmPick('${P.id}')">Cancelar</button></div><div class="mm-acts"><button class="a" onclick="mmAct('${s.id}','A')">Ataque</button><button class="a" onclick="mmAct('${s.id}','B')">Bloqueo</button><button class="a" onclick="mmAct('${s.id}','S')">Saque</button><button class="e" onclick="mmAct('${s.id}','E')">Error</button></div>`
+   :`<div class="mm-acts sec"><button onclick="mmPt('${s.id}','opp','E')">Error del rival<small>punto nuestro</small></button><button onclick="actaTO('${s.id}','us')" ${tu>=2?"disabled":""}>Tiempo nuestro<small>${tu}/2</small></button><button onclick="actaTO('${s.id}','opp')" ${tr>=2?"disabled":""}>Tiempo rival<small>${tr}/2</small></button>${st?`<button onclick="actaSub('${s.id}')" ${st.subs.length>=6?"disabled":""}>Cambio<small>${st.subs.length}/6</small></button>`:`<button onclick="actaLineup('${s.id}',${set})">Rotación<small>sin poner</small></button>`}</div>`}</div></div>`}
+
 /* ---------- MODO ACTA ---------- */
 // s.acta[set] = {lineup:[pid pos1..pos6], serve:"us"|"them", libero}
 // eventos extra: {p:"team",t:"P"} punto nuestro sin jugadora · {p:"us"|"opp",t:"T"} tiempo · {p:"us",t:"C",out,in} cambio
@@ -1273,7 +1406,7 @@ function actaLineup(sid,n){const s=sess(sid);s.acta=s.acta||{};const prev=s.acta
    <label>¿Quién saca primero?</label><div class="seg"><label><input type="radio" name="srv" value="us" ${srv==="us"?"checked":""}> Nosotros</label><label><input type="radio" name="srv" value="them" ${srv==="them"?"checked":""}> El rival</label></div>
    <div class="row" style="margin-top:14px;justify-content:flex-end"><button value="cancel" class="btn sec">Cancelar</button><button value="ok" class="btn">Empezar</button></div></form>`;
   d.showModal();d.onclose=()=>{if(d.returnValue!=="ok")return;const f=$("#alf");const lu=[0,1,2,3,4,5].map(i=>f["p"+i].value);
-    if(lu.some(x=>!x)||new Set(lu).size<6){toast("Elige 6 jugadoras distintas");setTimeout(()=>actaLineup(sid,n),50);return}
+    if(lu.some(x=>!x)||new Set(lu).size<6){toast(`Elige 6 ${plu()} ${gg("distintos","distintas")}`);setTimeout(()=>actaLineup(sid,n),50);return}
     s.acta[n]={lineup:lu,serve:f.srv.value,libero:f.lib.value||null};s.set=n;lu.forEach(id=>{if(!s.att[id])s.att[id]="P"});keepScroll(save)}}
 function actaTO(sid,who){const s=sess(sid);const e={p:who,t:"T",s:s.set||1};evs(s).push(e);keepScroll(save);toast((who==="us"?"Tiempo muerto nuestro":"Tiempo muerto del rival")+" · 30 s");startTimer(30)}
 function startTimer(sec){let el=$("#totimer");if(!el){el=document.createElement("div");el.id="totimer";document.body.appendChild(el)}const end=Date.now()+sec*1000;clearInterval(el._i);
@@ -1285,10 +1418,10 @@ function actaSub(sid){const s=sess(sid);const n=s.set||1;const st=actaState(s,n)
   const d=$("#dlg");d.innerHTML=`<form method="dialog" id="asf"><h3>Cambio · Set ${n} <span class="pill">${st.subs.length}/6</span></h3>
    <label>Sale</label><select name="out">${st.lu.map((id,i)=>`<option value="${id}">${ROMAN[i]} · ${esc(pname(id))}</option>`).join("")}</select>
    <label>Entra</label><select name="in">${bench.map(p=>`<option value="${p.id}">${esc(pname(p.id))}</option>`).join("")}</select>
-   <p class="muted">Recuerda: quien entra por una jugadora solo puede volver a cambiarse por ella, y cada una sale y entra una sola vez por set.</p>
+   <p class="muted">Recuerda: quien entra solo puede volver a cambiarse por la misma persona, y cada cual sale y entra una sola vez por set.</p>
    <div class="row" style="margin-top:14px;justify-content:flex-end"><button value="cancel" class="btn sec">Cancelar</button><button value="ok" class="btn">Hacer cambio</button></div></form>`;
   d.showModal();d.onclose=()=>{if(d.returnValue!=="ok")return;const f=$("#asf");const o=f.out.value,i=f.in.value;if(!i)return;
-    if(pair[o]&&pair[o]!==i&&!confirm(`${pname(o)} entró por ${pname(pair[o])}: según el reglamento solo puede cambiarse por ella. ¿Hacer el cambio igualmente?`))return;
+    if(pair[o]&&pair[o]!==i&&!confirm(`${pname(o)} entró por ${pname(pair[o])}: según el reglamento solo pueden cambiarse entre sí. ¿Hacer el cambio igualmente?`))return;
     if(pair[i]&&pair[i]!==o&&!confirm(`${pname(i)} ya hizo un cambio con ${pname(pair[i])}. ¿Hacer el cambio igualmente?`))return;
     evs(s).push({p:"us",t:"C",out:o,in:i,s:n});if(!s.att[i])s.att[i]="P";keepScroll(save);toast("Entra "+pname(i)+" por "+pname(o))}}
 function setBanner(s){const sc=setScores(s);const set=s.set||1;const cur=sc.sets.find(x=>x.n===set);
@@ -1311,7 +1444,7 @@ function openActa(sid){const s=sess(sid);const D=actaData(s);const d=$("#dlg");
     ${x.st.to.us.length||x.st.to.opp.length?`<br>Tiempos: nuestros ${x.st.to.us.join(", ")||"–"} · rival ${x.st.to.opp.join(", ")||"–"}`:""}</div>`).join("")}
   ${(()=>{const {T}=rallyStats([s]);return T.n?`<div class="kpis" style="margin-top:10px"><div class="kpi"><b>${pctx(T.so,T.soN)}</b><small>side-out</small></div><div class="kpi"><b>${pctx(T.bp,T.bpN)}</b><small>break-point</small></div></div>`:""})()}
   ${Object.keys(D.rots).length?`<h4>Puntos por rotación</h4><p class="muted" style="margin-top:0">Rotación 1 = la inicial de cada set. Te dice dónde sufrís más.</p><table class="tbl"><tr><th>Rot.</th><th>Ganados</th><th>Perdidos</th><th>+/-</th><th>Al saque</th></tr>${Object.entries(D.rots).sort((a,b)=>a[0]-b[0]).map(([k,v])=>`<tr><td>${+k+1}</td><td>${v.won}</td><td>${v.lost}</td><td class="${v.won-v.lost<0?"neg":"posv"}">${v.won-v.lost>0?"+":""}${v.won-v.lost}</td><td>${v.srvN?v.srvWon+"/"+v.srvN:"–"}</td></tr>`).join("")}</table>`:""}
-  ${D.top.length?`<h4>Jugadoras</h4><table class="tbl"><tr><th>Jugadora</th><th>Pts</th><th>A</th><th>B</th><th>S</th><th>Err</th></tr>${D.top.map(r=>`<tr><td>${esc(pname(r.p.id))}</td><td><b>${r.pts}</b></td><td>${r.A}</td><td>${r.B}</td><td>${r.S}</td><td>${r.E}</td></tr>`).join("")}</table>`:""}
+  ${D.top.length?`<h4>${gg("Jugadores","Jugadoras")}</h4><table class="tbl"><tr><th>${gg("Jugador","Jugadora")}</th><th>Pts</th><th>A</th><th>B</th><th>S</th><th>Err</th></tr>${D.top.map(r=>`<tr><td>${esc(pname(r.p.id))}</td><td><b>${r.pts}</b></td><td>${r.A}</td><td>${r.B}</td><td>${r.S}</td><td>${r.E}</td></tr>`).join("")}</table>`:""}
   <div class="row" style="margin-top:14px;justify-content:flex-end"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(actaText(s,D))}">💬 Compartir</a><button class="btn sec" onclick="$('#dlg').close()">Cerrar</button></div></div>`;
   d.onclose=null;d.showModal()}
 function actaText(s,D){return `🏐 *${db.team} ${D.sc.won}–${D.sc.lost} ${s.title||"Rival"}*\n📅 ${fmtDate(s.date)}\nSets: ${D.sets.map(x=>x.us+"-"+x.them).join(" · ")}`+(D.top.length?`\n\n⭐ Puntos: ${D.top.slice(0,5).map(r=>r.p.name.split(" ")[0]+" "+r.pts).join(", ")}`:"")+`\n\n${db.slogan||"Más que un equipo, una familia"} ❤️🖤`}
@@ -1341,7 +1474,7 @@ function mapLive(s,set,ps){const st=actaState(s,set);if(!mapP||!ps.some(p=>p.id=
    <p class="muted" style="margin:6px 0">Toca en la pista rival dónde cayó ${mapK==="A"?"el ataque":"el saque"}${mapP?" de <b>"+esc(pname(mapP))+"</b>":""}. Fuera de la pista cuenta como error.</p>
    <div class="mapwrap">${mapSvg(list,{id:"mapsvg",pend:mapPend})}</div>
    ${mapPend?`<div class="mapres"><button class="pt" onclick="mapSave('${s.id}','pt')">✅ Punto</button><button class="in" onclick="mapSave('${s.id}','in')">↔ Sigue</button><button class="err" onclick="mapSave('${s.id}','err')">❌ Error</button><button onclick="mapPend=null;keepScroll(()=>{})">✕</button></div>`:mapLegend()}`}
-function bindMap(){const svg=$("#mapsvg");if(!svg)return;svg.onclick=e=>{if(!mapP){toast("Elige primero la jugadora");return}const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const r=p.matrixTransform(svg.getScreenCTM().inverse());
+function bindMap(){const svg=$("#mapsvg");if(!svg)return;svg.onclick=e=>{if(!mapP){toast("Elige primero quién");return}const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const r=p.matrixTransform(svg.getScreenCTM().inverse());
   const x=Math.round(r.x*10)/10,y=Math.round(r.y*10)/10;if(y>9.1)return;mapPend={x,y};
   if(x<0||x>9||y<0){const sid=selSession;mapSave(sid,"err");return}keepScroll(()=>{})}}
 function mapSave(sid,res){const s=sess(sid);if(!mapPend||!mapP)return;const e={p:mapP,t:res==="pt"?mapK:res==="err"?"E":"z",k:mapK,x:mapPend.x,y:mapPend.y,s:s.set||1};evs(s).push(e);mapPend=null;keepScroll(save);if(navigator.vibrate)navigator.vibrate(15);
@@ -1420,12 +1553,12 @@ function playTime(){const ms=db.sessions.filter(s=>s.type==="partido"&&s.acta&&O
     on.forEach(id=>{const x=g(id);x.sets++;x.ms.add(s.id)});st.rallies.forEach(r=>r.lu.forEach(id=>{if(id)g(id).pts++}))}));
   return {ms,P,total,sets}}
 function playTimeCard(){const {ms,P,total,sets}=playTime();
-  if(!ms.length)return `<div class="card"><h2>⏱️ Tiempo de juego</h2><p class="muted" style="margin:0">Con el <b>modo acta</b> (rotación inicial y cambios) aquí verás cuántos sets y puntos juega cada una, para repartir minutos con justicia.</p></div>`;
+  if(!ms.length)return `<div class="card"><h2>⏱️ Tiempo de juego</h2><p class="muted" style="margin:0">Con el <b>modo acta</b> (rotación inicial y cambios) aquí verás cuántos sets y puntos juega cada persona, para repartir minutos con justicia.</p></div>`;
   const rows=sortedPlayers().map(p=>({p,x:P[p.id]||{sets:0,pts:0,starts:0,ms:new Set()}})).sort((a,b)=>b.x.pts-a.x.pts||b.x.sets-a.x.sets);
   const conv=p=>ms.filter(s=>present(s,p.id)||s.rsvp?.[p.id]==="si").length;
   const low=rows.filter(r=>conv(r.p)&&total&&r.x.pts/total<.15&&r.p.pos!=="Líbero");
   return `<div class="card"><h2>⏱️ Tiempo de juego</h2><p class="muted" style="margin-top:0">${ms.length} partido${ms.length>1?"s":""} con acta · ${sets} sets · ${total} puntos jugados</p>
-   <table class="tbl ptime" style="width:100%"><tr><th style="text-align:left">Jugadora</th><th>Sets</th><th>Titular</th><th>En pista</th></tr>
+   <table class="tbl ptime" style="width:100%"><tr><th style="text-align:left">${gg("Jugador","Jugadora")}</th><th>Sets</th><th>Titular</th><th>En pista</th></tr>
    ${rows.map(({p,x})=>{const pc=total?Math.round(x.pts*100/total):0;return `<tr><td style="text-align:left">${esc(p.number?p.number+" ":"")}${esc(p.name)}${injured(p)?" 🩹":""}</td><td>${x.sets}</td><td>${x.starts}</td><td><div class="ptbar"><i style="width:${pc}%"></i><span>${p.pos==="Líbero"&&!x.pts&&x.sets?"líbero":pc+"%"}</span></div></td></tr>`}).join("")}</table>
    ${low.length?`<p class="warntxt">Juegan poco: <b>${low.map(r=>esc(r.p.name.split(" ")[0])).join(", ")}</b> (menos del 15% de los puntos aunque vienen). Si es lo que quieres, perfecto; si no, busca sets o finales de set para darles minutos.</p>`:""}
    <p class="muted">“En pista” es el % de puntos que ha estado en el campo. A la líbero no se le cuentan puntos porque entra y sale sin cambio oficial.</p></div>`}
@@ -1481,7 +1614,7 @@ function injEdit(id){const p=player(id);const I=p.inj||{since:today()};const d=$
   d.showModal();d.onclose=()=>{if(d.returnValue!=="ok")return;const f=$("#inf");p.inj={what:f.what.value.trim(),since:f.since.value||today(),back:f.back.value};save();render()}}
 function injClear(id){const p=player(id);if(!p.inj)return;p.injHist=p.injHist||[];p.injHist.push({...p.inj,end:today()});delete p.inj;save();render();toast("¡"+p.name.split(" ")[0]+" de alta!")}
 function injHomeCard(){const L=db.players.filter(injured);if(!L.length)return "";
-  return `<div class="card"><h3>🩹 Lesionadas (${L.length})</h3><ul class="list">${L.map(p=>`<li class="click" onclick="tab='roster';selPlayer='${p.id}';render()">${avatar(p)}<div class="grow"><b>${esc(p.name)}</b><div class="muted">${esc(p.inj.what||"Lesión")}${p.inj.back?" · vuelve "+fmtDate(p.inj.back):""}</div></div><span>›</span></li>`).join("")}</ul></div>`}
+  return `<div class="card"><h3>🩹 ${gg("Lesionados","Lesionadas")} (${L.length})</h3><ul class="list">${L.map(p=>`<li class="click" onclick="tab='roster';selPlayer='${p.id}';render()">${avatar(p)}<div class="grow"><b>${esc(p.name)}</b><div class="muted">${esc(p.inj.what||"Lesión")}${p.inj.back?" · vuelve "+fmtDate(p.inj.back):""}</div></div><span>›</span></li>`).join("")}</ul></div>`}
 
 /* ---------- CARGA Y BIENESTAR ---------- */
 const WQ=[["rpe","💥 Dureza del entreno","1 = muy suave · 10 = máximo esfuerzo"],["fat","😮‍💨 Cansancio","1 = fresca · 10 = agotada"],["sleep","😴 Sueño de anoche","1 = fatal · 10 = genial"],["pain","🤕 Dolor o molestias","1 = nada · 10 = mucho"]];
@@ -1493,8 +1626,8 @@ function acwr(pid){const W=loadOf(pid);const cur=W[weekKey(today())]||0;const pr
 function wellLink(s){return appUrl()+"?w="+s.id+"&s="+encodeURIComponent(sync.url)}
 function wellCard(s){s.well=s.well||{};const ps=sortedPlayers().filter(p=>present(s,p.id)||s.well[p.id]);const got=Object.keys(s.well).length;const min=sessMin(s);
   return `<details class="card" ${got?"open":""}><summary><b>💪 Carga y bienestar</b> <span class="pill">${got}/${ps.length||db.players.length}</span></summary>
-   <p class="muted">Después del ${s.type==="partido"?"partido":"entreno"}, cada jugadora dice lo duro que fue y cómo está. Carga = dureza × minutos (${min} min${s.dur?"":` <button class="linkbtn" onclick="setDur('${s.id}')">cambiar</button>`}).</p>
-   ${sync.url?`<div class="row"><a class="btn small" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`💪 ${db.team}: ¿qué tal el ${s.type==="partido"?"partido":"entreno"} de ${fmtDate(s.date)}? Rellena tu valoración (30 segundos) 👉 ${wellLink(s)}`)}">💬 Pedir valoración por WhatsApp</a><button class="btn sec small" onclick="copyText(wellLink(sess('${s.id}')))">🔗 Copiar enlace</button></div>`:`<p class="muted">Con la hoja de Google conectada, las jugadoras lo rellenan solas desde un enlace. Mientras tanto, toca un nombre y apúntalo tú.</p>`}
+   <p class="muted">Después del ${s.type==="partido"?"partido":"entreno"}, cada ${sing()} dice lo duro que fue y cómo está. Carga = dureza × minutos (${min} min${s.dur?"":` <button class="linkbtn" onclick="setDur('${s.id}')">cambiar</button>`}).</p>
+   ${sync.url?`<div class="row"><a class="btn small" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`💪 ${db.team}: ¿qué tal el ${s.type==="partido"?"partido":"entreno"} de ${fmtDate(s.date)}? Rellena tu valoración (30 segundos) 👉 ${wellLink(s)}`)}">💬 Pedir valoración por WhatsApp</a><button class="btn sec small" onclick="copyText(wellLink(sess('${s.id}')))">🔗 Copiar enlace</button></div>`:`<p class="muted">Con la hoja de Google conectada, cada persona lo rellena desde un enlace. Mientras tanto, toca un nombre y apúntalo tú.</p>`}
    <ul class="list">${ps.map(p=>{const w=s.well[p.id];return `<li class="click" onclick="wellEdit('${s.id}','${p.id}')">${avatar(p)}<div class="grow"><b>${esc(p.name)}</b>${w?`<div class="muted">Dureza ${w.rpe} · cansancio ${w.fat} · sueño ${w.sleep} · dolor ${w.pain}${w.note?" · “"+esc(w.note)+"”":""}</div>`:`<div class="muted">Sin respuesta</div>`}</div>${w?`<span class="pill ${wellAlert(w)?"bad":"ok"}">${w.rpe*min}</span>`:""}</li>`}).join("")}</ul></details>`}
 function setDur(sid){const v=prompt("Minutos que duró la sesión",sessMin(sess(sid)));if(v&&+v>0){sess(sid).dur=+v;keepScroll(save)}}
 function wellForm(w){w=w||{rpe:5,fat:5,sleep:7,pain:1};return WQ.map(([k,l,h])=>`<div class="wq"><label>${l} <b id="wv-${k}">${w[k]}</b></label><input type="range" min="1" max="10" step="1" name="${k}" value="${w[k]}" oninput="document.getElementById('wv-${k}').textContent=this.value"><small class="muted">${h}</small></div>`).join("")+`<label>Algo que quieras contar (opcional)</label><input name="note" maxlength="200" value="${esc(w.note||"")}">`}
@@ -1823,6 +1956,7 @@ function loadDemo(silent){
   [[25,21],[22,25],[25,18],[25,23]].forEach(([us,them],i)=>{const n=i+1;
     for(let k=0;k<us;k++){const x=Math.random();ev.push(x<.25?{p:"opp",t:"E",s:n}:{p:rnd(on).id,t:x<.7?"A":x<.85?"B":"S",s:n})}
     for(let k=0;k<them;k++)ev.push(Math.random()<.55?{p:rnd(on).id,t:"E",s:n}:{p:"opp",t:"R",s:n});
+    {const st=ev.findIndex(e=>e.s===n),A=ev.splice(st);const U=A.filter(isOurPt),T=A.filter(isTheirPt),lu=us>them?U.pop():T.pop();while(U.length||T.length){const x=Math.random()*(U.length+T.length)<U.length?U:T;let k=1+Math.floor(Math.random()*3);while(k--&&x.length)ev.push(x.pop())}ev.push(lu)}
     for(let k=0;k<14;k++)ev.push({p:rnd(on).id,t:"r",v:rnd([0,1,2,2,2,3,3]),s:n});for(let k=0;k<10;k++)ev.push({p:rnd(on).id,t:"q",v:rnd([0,1,1,2,2,3]),s:n})});
   db.sessions.push({id:uid(),date:d(-7),time:"18:00",place:"Pabellón Los Olivos",type:"partido",title:"vs CV Ejemplo",att,rsvp:{},ev,plan:[],demo:true});
   const rsvp={},rsvpT={};ps.forEach((p,i)=>{if(i%5!==4){rsvp[p.id]=rnd(["si","si","si","no","duda"]);rsvpT[p.id]=Date.now()}});
@@ -2155,7 +2289,7 @@ function lvParseStandings(L,doc){const rows=(doc.meta&&doc.meta.standingsrows)||
     return {tid:t.id,pos:r.position,pts:s.score||0,pj:s.played_matches||0,pg:s.won_matches||0,pp:s.lost_matches||0,sf:s.value||0,sc:s.value_against||0,pf:s.periods_value||0,pc:s.periods_value_against||0}})}
 async function lvSync(L,manual){if(!L||!L.lv||lvBusy[L.id])return;lvBusy[L.id]=true;if(manual)toast("Actualizando desde la federación…");
   try{const [st,ms]=await Promise.all([lvGet(`/groups/${L.lv}/standings`),lvGet(`/matches?filter=round.group.id:${L.lv}&page%5Bsize%5D=200&include=teams,round,facility,results,periods.results`)]);
-    lvParseMatches(L,ms);lvParseStandings(L,st);L.syncedAt=Date.now();
+    L=(raw().leagues||[]).find(x=>x.id===L.id)||L;lvParseMatches(L,ms);lvParseStandings(L,st);L.syncedAt=Date.now();
     const mine=L.teams.find(t=>t.mine&&t.lv);if(mine&&!(mine.players||[]).some(p=>p.lv))await lvRoster(L,mine,true);
     save();if(tab==="leagues")keepScroll(()=>{});if(manual)toast("✅ Liga actualizada")}
   catch(e){L.syncErr=Date.now();if(manual)alert("No se pudo conectar con la federación. Comprueba tu conexión e inténtalo más tarde.")}
@@ -2487,8 +2621,8 @@ function vSettings(){
   ${sync.url&&sync.ro?`<p style="margin-top:0">👁 Conectado en <b>modo solo lectura</b>. Ves todo lo del equipo al día, pero los cambios que hagas en este móvil no se guardan.</p><div class="row"><button class="btn" onclick="pull(true)">↻ Actualizar ahora</button><button class="btn danger small" onclick="disconnect()">Desconectar</button></div>`:sync.url?`<p style="margin-top:0">✅ Conectado. Los cambios se guardan solos en la hoja y se cargan al abrir la app.</p><p class="muted">${sync.last?"Última sincronización: "+new Date(sync.last).toLocaleString("es-ES"):""}${sync.err?" · ⚠️ el último intento falló":""}</p>
    <div class="row"><button class="btn" onclick="pull(true)">↻ Sincronizar ahora</button><button class="btn sec small" onclick="copyText(appUrl()+'?sync='+encodeURIComponent(sync.url)+'&k='+syncKey())">🔗 Enlace para otro entrenador</button><button class="btn danger small" onclick="disconnect()">Desconectar</button></div>
    <div class="row" style="margin-top:8px;align-items:center"><div class="grow"><b>👁 Acceso de solo lectura</b><div class="muted">Para un delegado o directivo: lo ve todo, pero no puede cambiar nada.</div></div><button class="btn sec small" onclick="copyText(roLink())">🔗 Copiar enlace</button>${db.rok?`<button class="btn sec small" onclick="roReset()">Cambiar clave</button>`:""}</div>
-   ${sync.keyErr?`<p class="warntxt">⚠️ La hoja tiene otra clave: este móvil no puede leer ni guardar. Desconéctalo y vuelve a conectarlo con el “Enlace para otro entrenador” del móvil principal.</p>`:""}<p class="muted">El enlace para otro entrenador lleva la clave del equipo y conecta su móvil a la misma hoja. No lo compartas con las jugadoras: ellas usan los enlaces de convocatoria y de valoración, que solo dan acceso a lo justo.</p>`
-  :`<p class="muted" style="margin-top:0">Pega el <b>enlace para entrenadores</b> que te pasó otro entrenador, o la dirección de la aplicación web de la hoja (termina en <code>/exec</code>). Así todos los entrenadores ven los mismos datos y las jugadoras pueden confirmar asistencia desde un enlace.</p>
+   ${sync.keyErr?`<p class="warntxt">⚠️ La hoja tiene otra clave: este móvil no puede leer ni guardar. Desconéctalo y vuelve a conectarlo con el “Enlace para otro entrenador” del móvil principal.</p>`:""}<p class="muted">El enlace para otro entrenador lleva la clave del equipo y conecta su móvil a la misma hoja. No lo compartas con el equipo: cada persona usa los enlaces de convocatoria y de valoración, que solo dan acceso a lo justo.</p>`
+  :`<p class="muted" style="margin-top:0">Pega el <b>enlace para entrenadores</b> que te pasó otro entrenador, o la dirección de la aplicación web de la hoja (termina en <code>/exec</code>). Así todos los entrenadores ven los mismos datos y el equipo puede confirmar asistencia desde un enlace.</p>
    <div class="row"><input id="surl" class="grow" type="url" placeholder="https://script.google.com/macros/s/…/exec"><button class="btn" onclick="joinLink($('#surl').value)">Conectar</button></div>`}
   </div>
   <div class="card"><h2>Copia de seguridad</h2>
@@ -2499,7 +2633,7 @@ function vSettings(){
   <div class="card"><h2>Datos de ejemplo</h2><p class="muted" style="margin-top:0">13 jugadoras inventadas con avatar, algunos entrenos, un partido con estadísticas y una convocatoria, para ver cómo funciona todo.</p>
   <div class="row"><button class="btn sec" onclick="loadDemo()">🎲 Cargar ejemplo</button>${db.players.some(p=>p.demo)?`<button class="btn danger small" onclick="clearDemo()">Quitar datos de ejemplo</button>`:""}</div></div>
   <div class="card"><button class="btn danger" onclick="wipe()">Borrar todos los datos de este móvil</button></div>
-  <p class="muted" style="text-align:center">${db.players.length} jugadoras · ${db.sessions.length} sesiones · ${db.videos.length} vídeos · ${db.notes.length} notas</p>`;
+  <p class="muted" style="text-align:center">${db.players.length} ${plu()} · ${db.sessions.length} sesiones · ${db.videos.length} vídeos · ${db.notes.length} notas</p>`;
 }
 function download(name,text,type){const b=new Blob([text],{type});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 /* ---------- INFORME EN PDF, COPIA, SOLO LECTURA ---------- */
@@ -2531,12 +2665,12 @@ let roWarned=0;function roWarn(){if(Date.now()-roWarned>6000){roWarned=Date.now(
 function exportJSON(){download(`${norm(db.team).replace(/ /g,"-")||"voleibol"}-copia-${today()}.json`,JSON.stringify(db,null,1),"application/json");try{localStorage.setItem(BKEY,today())}catch(e){}toast("Copia descargada")}
 function importJSON(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.players)throw 0;if(!confirm("Esto sustituye los datos actuales por los del archivo. ¿Seguir?"))return;setRoot(Object.assign(blank(),d));save();render();toast("Datos importados")}catch(e){alert("Ese archivo no es una copia válida.")}};r.readAsText(f)}
 const csvq=s=>`"${String(s??"").replace(/"/g,'""')}"`;
-function exportCSV(){const ss=[...db.sessions].sort((a,b)=>a.date.localeCompare(b.date));const ps=sortedPlayers();
+function exportCSV(){const ss=db.sessions.filter(s=>s.date<=today()||Object.keys(s.att).length).sort((a,b)=>a.date.localeCompare(b.date));const ps=sortedPlayers();
   const head=["Dorsal","Nombre",...ss.map(s=>`${s.date} ${s.type}${s.title?" "+s.title:""}`),"% asistencia"];
   const rows=ps.map(p=>[p.number,p.name,...ss.map(s=>s.att[p.id]?ATT[s.att[p.id]]:""),pct(p.id)+"%"]);
   download(`asistencia-${today()}.csv`,"﻿"+[head,...rows].map(r=>r.map(csvq).join(",")).join("\n"),"text/csv")}
 function exportRosterCSV(){const rows=[["Dorsal","Nombre","Posición","Teléfono","Nacimiento","Edad","Altura (cm)","Peso (kg)","Alcance ataque","Alcance bloqueo","Mano"],...sortedPlayers().map(p=>[p.number,p.name,p.pos,p.phone,p.birth||"",age(p.birth)??"",p.height||"",p.weight||"",p.spike||"",p.block||"",p.hand||""])];download(`plantilla-${today()}.csv`,"﻿"+rows.map(r=>r.map(csvq).join(",")).join("\n"),"text/csv")}
-function wipe(){if(!confirm("¿Seguro? Se borra todo en este móvil."))return;if(!confirm("Último aviso: ¿borrar todo?"))return;setRoot(blank());persist();render()}
+function wipe(){if(!confirm("¿Seguro? Se borra todo en este móvil."))return;if(!confirm("Último aviso: ¿borrar todo?"))return;setRoot(blank());persist();sync={url:"",base:0,dirty:false,k:sync.k};saveSyncState();try{localStorage.removeItem(BASEK)}catch(e){}render()}
 
 /* sincronización con la hoja (Google Apps Script) */
 let pushT=null,busy=false;
@@ -2544,31 +2678,67 @@ function syncDot(){const el=$("#syncDot");if(!el)return;el.textContent=!sync.url
 function schedulePush(){clearTimeout(pushT);pushT=setTimeout(push,1500);syncDot()}
 function syncKey(){if(!sync.k){sync.k=Array.from(crypto.getRandomValues(new Uint8Array(18)),b=>"abcdefghijkmnopqrstuvwxyz23456789"[b%33]).join("");saveSyncState()}return sync.k}
 async function api(body){const u=sync.url+(sync.url.includes("?")?"&":"?")+"k="+encodeURIComponent(syncKey());const r=await fetch(body?sync.url:u,body?{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...body,k:syncKey()})}:{});if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();if(j&&j.error==="clave"){sync.keyErr=true;throw new Error("clave")}sync.keyErr=false;if(!body)sync.ro=!!j.ro;return j}
-function mergeArr(remote,local,isSession){const m=new Map((remote||[]).map(x=>[x.id,x]));
-  (local||[]).forEach(x=>{const r=m.get(x.id);
-    if(isSession&&r){const rt=r.rsvpT||{},lt=x.rsvpT||{};const rs={...(x.rsvp||{})};Object.keys({...(r.rsvp||{}),...rt}).forEach(k=>{if((rt[k]||0)>(lt[k]||0)){if(r.rsvp&&r.rsvp[k])rs[k]=r.rsvp[k];else delete rs[k]}});
-      const T={...lt};Object.keys(rt).forEach(k=>{if((rt[k]||0)>(T[k]||0))T[k]=rt[k]});const W={...(r.well||{})};Object.entries(x.well||{}).forEach(([k,v])=>{if(!W[k]||(v.t||0)>=(W[k].t||0))W[k]=v});m.set(x.id,{...x,rsvp:rs,rsvpT:T,well:W})}
-    else m.set(x.id,x)});return [...m.values()]}
-function merge(remote,local){const out=Object.assign(blank(),remote);["players","videos","exercises","notes","fees","money","lineups","tests","leagues","plays","systems","teams"].forEach(k=>out[k]=mergeArr(remote[k],local[k]));out.sessions=mergeArr(remote.sessions,local.sessions,true);out.team=local.team||remote.team;out.rivals={...(remote.rivals||{})};Object.entries(local.rivals||{}).forEach(([k,v])=>{if(!out.rivals[k]||(v.at||0)>=(out.rivals[k].at||0))out.rivals[k]=v});out.lineup=local.lineup||remote.lineup;out.rok=local.rok||remote.rok||"";return out}
-async function push(){if(!sync.url||busy||sync.ro)return;busy=true;syncDot();const td=today();db.sessions.forEach(x=>{if(x.type==="partido"&&x.date>=addDays(td,-1)&&x.date<=addDays(td,1)&&evs(x).length){const L=liveOf(x);const o=x.live;if(!o||JSON.stringify({...o,at:0})!==JSON.stringify({...L,at:0}))x.live=L}});
-  try{let res=await api({a:"save",base:sync.base,db});
-    if(res.conflict){setRoot(merge(res.db,raw()));db.updatedAt=Date.now();persist();res=await api({a:"save",base:res.db.updatedAt,db});if(!document.querySelector("dialog[open]"))keepScroll(()=>{})}
+/* Combinación a tres bandas: "base" es lo último que este móvil y la hoja tenían igual (guardado como huellas, no como copia).
+   Así se sabe quién ha cambiado cada dato: gana el que lo tocó, los borrados se respetan y nadie pisa lo de otro. */
+const BASEK="voleibol-base",MDEPTH=4;
+function hsh(t){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36)}
+const isObj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
+const isKeyed=x=>Array.isArray(x)&&x.length>0&&x.every(y=>isObj(y)&&y.id!=null);
+function mkTree(v,d=0){if(v===undefined)return undefined;
+  if(d<MDEPTH&&isKeyed(v)){const o={};v.forEach(x=>o[x.id]=mkTree(x,d+1));return {i:o}}
+  if(d<MDEPTH&&isObj(v)){const o={};Object.keys(v).sort().forEach(k=>{if(v[k]!==undefined&&!(d===0&&k==="updatedAt")&&!(v[k]&&typeof v[k]==="object"&&!Object.keys(v[k]).length))o[k]=mkTree(v[k],d+1)});return {o}}
+  return hsh(JSON.stringify(v))}
+function treeEq(a,b){if(a===b)return true;if(!a||!b||typeof a==="string"||typeof b==="string")return false;const x=a.i||a.o,y=b.i||b.o;if(!a.i!==!b.i)return false;const kx=Object.keys(x);return kx.length===Object.keys(y).length&&kx.every(k=>treeEq(x[k],y[k]))}
+function merge3(base,l,r,d=0){const tl=mkTree(l,d),tr=mkTree(r,d);
+  if(treeEq(tl,tr))return l;
+  if(base!==undefined){if(treeEq(tl,base))return r;if(treeEq(tr,base))return l}
+  if(l===undefined)return r;if(r===undefined)return l;
+  const bi=base&&base.i,bo=base&&base.o;
+  if(d<MDEPTH&&Array.isArray(l)&&Array.isArray(r)&&(isKeyed(l)||isKeyed(r))&&(isKeyed(l)||!l.length)&&(isKeyed(r)||!r.length)){
+    const L=new Map(l.map(x=>[x.id,x])),R=new Map(r.map(x=>[x.id,x]));const out=[];
+    [...new Set([...L.keys(),...R.keys()])].forEach(id=>{const v=merge3(bi?bi[id]:undefined,L.get(id),R.get(id),d+1);if(v!==undefined)out.push(v)});return out}
+  if(d<MDEPTH&&isObj(l)&&isObj(r)){const out={};
+    [...new Set([...Object.keys(l),...Object.keys(r)])].forEach(k=>{if(d===0&&k==="updatedAt")return;const v=merge3(bo?bo[k]:undefined,l[k],r[k],d+1);if(v!==undefined)out[k]=v});return out}
+  if(isObj(l)&&isObj(r)){const t=x=>x.t||x.at||0;if(t(r)>t(l))return r}
+  return l}
+function mergeDb(remote,local,base){const out=Object.assign(blank(),merge3(base,local,remote));
+  // las respuestas a la convocatoria llevan su hora: vale la más reciente
+  const by=a=>new Map((a||[]).map(x=>[x.id,x]));const RS=by(remote.sessions),LS=by(local.sessions);
+  (out.sessions||[]).forEach((x,i)=>{const r=RS.get(x.id),l=LS.get(x.id);if(!r||!l)return;const rt=r.rsvpT||{},lt=l.rsvpT||{};const ids=new Set([...Object.keys(rt),...Object.keys(lt)]);if(!ids.size)return;
+    const y={...x,rsvp:{...(x.rsvp||{})},rsvpT:{...(x.rsvpT||{})}};ids.forEach(k=>{const w=(rt[k]||0)>(lt[k]||0)?r:l;const v=(w.rsvp||{})[k];if(v)y.rsvp[k]=v;else delete y.rsvp[k];y.rsvpT[k]=Math.max(rt[k]||0,lt[k]||0)});out.sessions[i]=y});
+  out.updatedAt=Math.max(Date.now(),(remote.updatedAt||0)+1,(local.updatedAt||0)+1);return out}
+function getBase(){try{const b=JSON.parse(localStorage.getItem(BASEK)||"null");return b&&b.u===sync.url&&b.at===sync.base?b.t:undefined}catch(e){return undefined}}
+function setBase(at,tree){sync.base=at;try{localStorage.setItem(BASEK,JSON.stringify({u:sync.url,at,t:tree}))}catch(e){try{localStorage.removeItem(BASEK)}catch(_){}}}
+const typing=()=>{const a=document.activeElement;return !!(a&&a.closest("#app")&&a.matches("textarea,select,input:not([type=checkbox]):not([type=radio]):not([type=range])"))};
+// no se cambian los datos por debajo mientras hay una ventana abierta: lo que se esté escribiendo se perdería
+const dlgClosed=()=>new Promise(ok=>{const f=()=>document.querySelector("dialog[open]")?setTimeout(f,400):ok();f()});
+function refresh(){if(!typing()&&!drag3)keepScroll(()=>{})}
+let drag3=false,retryT=null,retryN=0;addEventListener("pointerdown",()=>drag3=true,true);["pointerup","pointercancel"].forEach(k=>addEventListener(k,()=>drag3=false,true));
+function syncFail(e){sync.err=true;clearTimeout(retryT);if(sync.dirty&&!sync.keyErr)retryT=setTimeout(push,Math.min(300,20*2**retryN++)*1000)}
+async function push(){if(!sync.url||busy||sync.ro)return;busy=true;clearTimeout(retryT);syncDot();const url=sync.url;const td=today();db.sessions.forEach(x=>{if(x.type==="partido"&&x.date>=addDays(td,-1)&&x.date<=addDays(td,1)&&evs(x).length){const L=liveOf(x);const o=x.live;if(!o||JSON.stringify({...o,at:0})!==JSON.stringify({...L,at:0}))x.live=L}});
+  try{let res,at,t;
+    for(let n=0;n<4;n++){at=db.updatedAt;t=mkTree(raw());res=await api({a:"save",base:sync.base,db});
+      if(sync.url!==url)throw new Error("cambio de hoja");
+      if(!res.conflict)break;
+      await dlgClosed();const m=mergeDb(res.db,raw(),getBase());setRoot(m);persist();setBase(res.db.updatedAt,mkTree(res.db));saveSyncState();refresh()}
     if(!res.ok)throw new Error(res.error||"error");
-    sync.base=db.updatedAt;sync.dirty=false;sync.err=false;sync.last=Date.now()}
-  catch(e){sync.err=true}
-  busy=false;saveSyncState();syncDot()}
-async function pull(manual){if(!sync.url||busy)return;if(manual&&!sync.ro&&db.updatedAt){sync.dirty=true}if(sync.dirty)await push();
-  busy=true;syncDot();
-  try{const res=await api();
-    if(res.db&&res.db.updatedAt){if(res.db.updatedAt!==db.updatedAt&&!sync.dirty){setRoot(Object.assign(blank(),res.db));persist();if(!document.querySelector("dialog[open]"))keepScroll(()=>{})}sync.base=res.db.updatedAt}
-    sync.err=false;sync.last=Date.now();if(manual)toast("Sincronizado")}
-  catch(e){sync.err=true;if(manual)toast("No se pudo conectar con la hoja")}
-  busy=false;saveSyncState();syncDot()}
+    setBase(at,t);sync.dirty=db.updatedAt!==at;sync.err=false;retryN=0;sync.last=Date.now()}
+  catch(e){syncFail(e)}
+  busy=false;saveSyncState();if(sync.dirty&&!sync.err)schedulePush();syncDot()}
+async function pull(manual){if(!sync.url||busy)return;if(manual&&!sync.ro&&db.updatedAt){sync.dirty=true}if(sync.dirty)await push();if(busy||!sync.url)return;
+  busy=true;syncDot();const url=sync.url;
+  try{const res=await api();if(sync.url!==url)throw new Error("cambio de hoja");
+    if(res.db&&res.db.updatedAt){await dlgClosed();const R=res.db;
+      if(sync.dirty&&!sync.ro){if(R.updatedAt!==sync.base){setRoot(mergeDb(R,raw(),getBase()));persist();setBase(R.updatedAt,mkTree(R));refresh()}}
+      else{const t=mkTree(R);if(R.updatedAt!==db.updatedAt){setRoot(Object.assign(blank(),R));persist();refresh()}setBase(R.updatedAt,t)}}
+    sync.err=false;retryN=0;sync.last=Date.now();if(manual)toast("Sincronizado")}
+  catch(e){syncFail(e);if(manual)toast("No se pudo conectar con la hoja")}
+  busy=false;saveSyncState();if(sync.dirty&&!sync.err)schedulePush();syncDot()}
 async function connect(url){url=(url||"").trim();if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)){alert("La dirección debe empezar por https://script.google.com/");return}
   sync.url=url;busy=true;syncDot();
   try{const res=await api();busy=false;
     if(sync.ro){if(res.db){setRoot(Object.assign(blank(),res.db));persist();sync.base=res.db.updatedAt||0}sync.dirty=false;saveSyncState();toast("Conectado en modo solo lectura");go("home");return}
-    if(res.db&&res.db.players&&res.db.players.length){if(db.players.length&&db.players.every(p=>p.demo)){setRoot(Object.assign(blank(),res.db));persist();sync.base=res.db.updatedAt;sync.dirty=false}else if(db.players.length&&!confirm("La hoja ya tiene datos. ¿Combinarlos con los de este móvil? (Cancelar = usar solo los de la hoja)")){setRoot(Object.assign(blank(),res.db));persist();sync.base=res.db.updatedAt;sync.dirty=false}else{setRoot(merge(res.db,raw()));db.updatedAt=Date.now();persist();sync.base=res.db.updatedAt;sync.dirty=true}}
+    if(res.db&&res.db.players&&res.db.players.length){if(!raw().players.some(p=>!p.demo)&&!raw().sessions.some(x=>!x.demo)){setBase(res.db.updatedAt,mkTree(res.db));setRoot(Object.assign(blank(),res.db));persist();sync.dirty=false}else if(db.players.length&&!confirm("La hoja ya tiene datos. ¿Combinarlos con los de este móvil? (Cancelar = usar solo los de la hoja)")){setBase(res.db.updatedAt,mkTree(res.db));setRoot(Object.assign(blank(),res.db));persist();sync.dirty=false}else{setRoot(mergeDb(res.db,raw()));persist();setBase(res.db.updatedAt,mkTree(res.db));sync.dirty=true}}
     else{sync.base=res.db?res.db.updatedAt||0:0;sync.dirty=true;if(!db.updatedAt)db.updatedAt=Date.now()}
     saveSyncState();if(sync.dirty)await push();
     toast(sync.err?"Conectado, pero no se pudo guardar":"¡Conectado a la hoja de Google!")}
@@ -2609,8 +2779,11 @@ else{
   render();
   if(QP.get("sync")&&(!sync.url||sync.url!==QP.get("sync")||sync.keyErr||QP.get("k")&&QP.get("k")!==sync.k)){const u=QP.get("sync");if(QP.get("k")){sync.k=QP.get("k");saveSyncState()}try{history.replaceState(null,"",appUrl())}catch(e){}if(confirm("¿Conectar esta app a la hoja de Google del equipo?"))connect(u)}
   else if(sync.url)pull(false);
-  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&sync.url)pull(false)});
-  if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(sync.url)pull(false)}else if(sync.url&&sync.dirty&&!busy){clearTimeout(pushT);push()}});
+  addEventListener("online",()=>{if(sync.url)pull(false)});
+  if("serviceWorker" in navigator&&location.protocol.startsWith("http")){const had=!!navigator.serviceWorker.controller;let used=false;addEventListener("pointerdown",()=>used=true,{once:true,capture:true});
+    navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!had)return;if(!used&&!busy&&performance.now()<10000){location.reload();return}if($("#newver"))return;const n=document.createElement("div");n.id="newver";n.setAttribute("role","status");n.innerHTML=`<b>Hay una versión nueva de la app</b><button class="btn small" onclick="location.reload()">Actualizar</button>`;document.body.appendChild(n)});
+    navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})).catch(()=>{})}
 }
 </script>
 </body>
